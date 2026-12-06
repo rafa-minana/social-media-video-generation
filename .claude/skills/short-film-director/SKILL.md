@@ -1,6 +1,6 @@
 ---
 name: short-film-director
-description: Dirige un short vertical "what if" en primera persona (1080x1920, 30 fps, 60 s o más) a partir del guion aprobado en videos/<nombre>/GUION.md (lo escribe la skill scriptforge). Decide qué pasa en pantalla, adónde mira el espectador, cuándo se corta y qué texto aparece. Entrega dos aperturas, un storyboard, un animatic barato, shots.json y captions.json para el motor Three.js de whatif/. Úsala cuando ya hay un tema elegido y antes de escribir scene.js o tocar Three.js.
+description: Dirige un short vertical "what if" en primera persona (1080x1920, 30 fps, 60 s o más) a partir del guion aprobado en videos/<nombre>/GUION.md (lo escribe la skill scriptforge). Decide qué pasa en pantalla, adónde mira el espectador, cuándo se corta y qué texto aparece. Abre con una pregunta y 2 segundos en movimiento, cierra en bucle con el fotograma 0 y usa el estilo visual "Papel Riso". Entrega dos aperturas, un storyboard, un animatic barato, shots.json y captions.json para el motor Three.js del repo. Úsala cuando ya hay un tema elegido y antes de escribir scene.js o tocar Three.js.
 ---
 
 # short-film-director
@@ -10,7 +10,13 @@ description: Dirige un short vertical "what if" en primera persona (1080x1920, 3
 
 Cadena: la skill de ideas elige el tema → **esta skill dirige el corto** → `threejs-scene`, `threejs-lighting` y `threejs-animation` ayudan a ejecutarlo.
 
-Todos los comandos se ejecutan desde `whatif/`. Cada vídeo vive en `videos/<nombre>/`.
+Todos los comandos se ejecutan desde la raíz del repo (donde están `render.js`, `vo.js`, `engine/` y `videos/`). Cada vídeo vive en `videos/<nombre>/`.
+
+Las tres reglas de la casa (las mismas que en `scriptforge`):
+
+1. **Abre con una pregunta y en movimiento.** Los 2 primeros segundos son la pregunta-gancho de la voz sobre una imagen que ya se está moviendo en el fotograma 0.
+2. **Es un bucle.** El último plano acaba donde empieza el fotograma 0 y la última frase se completa con la pregunta del principio. Sin fundido a negro ni silencio al final.
+3. **Estilo "Papel Riso"**: lee [ESTILO.md](ESTILO.md) antes de describir cualquier plano. Manda sobre las elecciones estéticas de las skills `threejs-*`.
 
 ## 0. Entrada
 
@@ -19,7 +25,8 @@ La entrada es `videos/<nombre>/GUION.md`, que escribe la skill `scriptforge` cua
 - Si no existe o su cabecera no dice `estado: aprobado`, para y pide el guion aprobado a `scriptforge`. No dirijas un guion sin aprobar.
 - **La narración es exactamente** el texto de las líneas `[NARRACIÓN]`, en orden, sin lo que va entre paréntesis (son notas de tono). No la reescribas: si hay que cambiar una frase, propónlo y espera al sí.
 - Las líneas `[VISUAL]` son sugerencias, no órdenes: tú decides los planos.
-- **Todo lo que se ve o se oye va en inglés**: voz, subtítulos, título, rótulos y contador. Voz provisional: `"voice": {"name": "Daniel", "rate": 160}`. Si un `GUION.md` dice `idioma: es`, para y pide a `scriptforge` la versión en inglés. Los documentos de trabajo (aperturas, storyboard) pueden ir en castellano; lo que citan de voz y rótulos, en inglés.
+- `gancho` y `bucle` en la cabecera son la primera y la última frase. Si faltan, o si `bucle + gancho` leídos seguidos no suenan como una sola frase, para y pídeselo a `scriptforge`.
+- **Todo lo que se ve o se oye va en inglés**: voz, subtítulos, título, rótulos y contador. Voz provisional, rápida y sin silencios en los extremos para que el bucle no se note: `"voice": {"name": "Daniel", "rate": 180, "lead": 0.05, "tail": 0}`. Si un `GUION.md` dice `idioma: es`, para y pide a `scriptforge` la versión en inglés. Los documentos de trabajo (aperturas, storyboard) pueden ir en castellano; lo que citan de voz y rótulos, en inglés.
 - La tabla `## Datos` es la de "Hechos aparte de decisiones creativas" del paso 1: cópiala, no la rehagas. Un dato que no está en esa tabla no sale en pantalla.
 - `titulo` es el `title` de `script.json`.
 - `VOZ.txt` es el texto limpio de la narración: los subtítulos dicen exactamente esas palabras. Lo que se pega en ElevenLabs es la sección **Voz para ElevenLabs** de `APERTURAS.md` (sección 1b): las mismas palabras más anotaciones. Si existe `vo/voz.mp3`, es la voz final (ver sección 4); si no, usa la voz provisional.
@@ -30,12 +37,20 @@ Antes de dibujar nada, escribe en `videos/<nombre>/director/APERTURAS.md`:
 
 - **Lo único**: la idea que el espectador tiene que entender, en una línea.
 - **Lo que recordará**, en sus palabras, no en las del canal.
-- **La columna**: un ejemplo concreto que viaja del hook al final, con "tú" como protagonista. Por ejemplo: tu mano en la sartén, el contador DAY 3.
+- **La columna**: un ejemplo concreto que viaja del hook al final, con "tú" como protagonista. Por ejemplo: tu mano en la sartén, el contador DAY 3. Como el vídeo es un bucle, la columna acaba en el mismo estado en que empieza.
+- **El bucle**: cómo se une el último plano con el fotograma 0 (mismo encuadre, o el movimiento que lleva a él) y cómo vuelve el contador a su valor inicial sin que se note.
 - **Hechos aparte de decisiones creativas.** Cada dato en pantalla sale del guion o de una fuente. Nunca inventes cifras; si algo es debatido, dilo.
 
 ## 1b. Voz para ElevenLabs
 
-Al final de `APERTURAS.md` añade la sección `## Voz para ElevenLabs`: un único bloque de código `text`, en inglés, que la persona copia tal cual en ElevenLabs. Encima del bloque, una línea con el ajuste: **modelo Eleven v3, estabilidad Natural** (Creative exagera; Robust ignora casi todas las etiquetas).
+Al final de `APERTURAS.md` añade la sección `## Voz para ElevenLabs`: un único bloque de código `text`, en inglés, que la persona copia tal cual en ElevenLabs. Encima del bloque, una línea con el ajuste: **modelo Eleven v3, estabilidad Natural, velocidad 1.1** (Creative exagera; Robust ignora casi todas las etiquetas; si el modelo no ofrece control de velocidad, el ritmo sale de las etiquetas y de pocas pausas).
+
+**Voz rápida y viva**, la del "Cómplice" de `scriptforge`: cerca de 170 palabras por minuto, con cambios de energía.
+
+- El gancho entra **sin pausa ni respiración delante**, con energía: `[curious, quick]` o `[excited]`.
+- Cambia de tono cada 2–3 frases para que la voz no se aplane: sube en los re-ganchos, baja en el giro y acelera en las enumeraciones con `[quickly]` o `[rushed]`.
+- Pausas con cuentagotas: `[short pause]` como mucho 3 veces y `[long pause]` una sola, antes del giro.
+- **La última frase no cae**: acaba en `:` o `—`, con tono de suspense (`[leaning in]`, `[quietly, building]`), sin `[long pause]` ni silencio detrás. Así enlaza con la pregunta del principio cuando el vídeo vuelve a empezar.
 
 **Las palabras no cambian.** Quitando etiquetas y signos, el texto tiene que decir palabra por palabra lo mismo que `VOZ.txt`, porque los subtítulos salen de ahí. Solo puedes añadir anotaciones.
 
@@ -45,7 +60,8 @@ Anotaciones que entiende Eleven v3 (entre corchetes):
 |---|---|---|
 | Pausa breve | `...` | peso o suspense dentro de una frase |
 | Pausa marcada | `[short pause]` | donde el guion dice `(pausa)` |
-| Silencio largo | `[long pause]` | antes del giro; como mucho 1–2 por vídeo |
+| Silencio largo | `[long pause]` | antes del giro; como mucho 1 por vídeo |
+| Velocidad | `[quickly]` `[rushed]` `[quick]` | enumeraciones y escalada; el vídeo va rápido por defecto |
 | Corte brusco | `—` | frase que se interrumpe |
 | Énfasis | MAYÚSCULAS en una palabra | la cifra o la palabra clave; como mucho una por frase |
 | Entonación | `?` `!` `¿` `¡` | pregunta real o exclamación |
@@ -55,7 +71,7 @@ Anotaciones que entiende Eleven v3 (entre corchetes):
 | Libre | `[relieved, almost cheerful]`, `[quietly, with controlled fear]` | describe la voz, no un sonido |
 
 Reglas:
-- Traduce cada nota del guion: `(pausa)` → `[short pause]`; `(tono: más lento, grave)` → `[slower, grave]`; `*palabra*` → MAYÚSCULAS o una etiqueta de tono en esa frase.
+- Traduce cada nota del guion: `(pausa)` → `[short pause]`; `(rápido)` → `[quickly]`; `(tono: más lento, grave)` → `[slower, grave]`; `*palabra*` → MAYÚSCULAS o una etiqueta de tono en esa frase.
 - Una etiqueta de tono por frase como mucho; si el tono no cambia, no la repitas.
 - Nada de efectos de sonido (`[applause]`, `[explosion]`…): el sonido va en `script.json`.
 - Nada de SSML (`<break time="1s" />`, `<phoneme>`): Eleven v3 no lo admite y lo leería en voz alta. Solo si la persona usa Multilingual v2, cambia las pausas por `<break time="0.5s" />` (máximo 3 s, pocas por texto).
@@ -64,19 +80,27 @@ Reglas:
 
 ## 2. Dos aperturas visuales
 
-Para la misma idea, dos aperturas distintas de 2 segundos. No son dos títulos para la misma película: cada una usa un recurso distinto. Recursos:
+Para la misma idea, dos aperturas distintas de 2 segundos. En las dos **la voz dice la pregunta-gancho del guion** (`gancho`); lo que cambia es la imagen. No son dos títulos para la misma película: cada una usa un recurso visual distinto. Recursos:
 
-- el resultado primero (la consecuencia ya ocurriendo y luego "¿cómo hemos llegado aquí?")
-- un momento de tu día que crea la necesidad
-- una pregunta con el dato dentro
-- el objeto es la explicación
-- un número que aterriza en algo físico
+- en plena acción (ya estás cayendo, corriendo o tocando algo cuando empieza)
+- el resultado primero (la consecuencia ya ocurriendo mientras se pregunta "what if…?")
+- un momento de tu día que se rompe
+- el objeto es la explicación, y se transforma ante tus ojos
+- un número que aterriza en algo físico y crece
+
+**Los 2 segundos no se quedan quietos ni un fotograma:**
+
+- En el fotograma 0 **ya hay movimiento**: la cámara está a mitad de un push, una caída o un giro, y algo del plano está cambiando (escala, posición, color). Nada de "quieta 0,5 s y luego…".
+- **Al menos dos cambios visuales** en esos 2 s: un corte duro, un cambio de escala grande, un objeto que entra con pop o un barrido de cámara. Lo ideal es un corte o un golpe justo en la palabra clave de la pregunta.
+- Movimiento rápido al principio y frenando hacia los 2 s (ease out): el ojo llega al foco justo cuando acaba la pregunta.
+- Lo que se mueve lleva el rosa flúor del estilo y está en la zona segura del foco.
 
 Cada apertura dice:
 
-- **Fotograma 0 exacto.** Es la miniatura: nunca negro ni un logo. Tiene que funcionar sin sonido.
-- **Cámara** en esos 2 s.
-- **Primeras palabras de la voz** y el **rótulo** que hay en pantalla.
+- **Fotograma 0 exacto.** Es la miniatura: nunca negro ni un logo. Tiene que funcionar sin sonido y ya se tiene que notar que algo se mueve.
+- **Cámara y acción** en esos 2 s, con los dos cambios marcados en su segundo (p. ej. "0,0 s caída; 1,1 s corte a la bota").
+- **Voz** (la pregunta) y el **rótulo** que hay en pantalla.
+- **Cómo cierra el bucle**: qué plano final lleva a este fotograma 0.
 - **Por qué para el scroll**, en una frase.
 
 Pon primero tu recomendación con el motivo en una cláusula. Si la persona está, **para hasta que elija** (una mezcla cuenta como una). Si pidió que no pares, coge la recomendada y nombra la otra en una línea.
@@ -101,7 +125,10 @@ Reglas:
 
 - **Cada plano revela una cosa nueva**: un dato, una escala o una consecuencia. Si un plano no revela nada, fúndelo con otro o quítalo.
 - **Cada plano causa el siguiente**: "así que…", "lo que significa…". No son eslóganes en fila.
-- **Ritmo vertical**: algo nuevo cada 2–4 s y planos de 1,5–4 s. En 60 s salen unos 15–25 planos.
+- **Ritmo vertical**: algo nuevo cada 2–4 s y planos de 1,5–4 s. En 60 s salen unos 18–28 planos (la voz es rápida). Los planos de 0–2 s siguen las reglas de la apertura.
+- **Re-ganchos**: donde el guion reabre la curiosidad (hacia 0:20 y 0:35) hay un golpe visual: corte duro, cambio de escala o el rosa entrando en plano.
+- **Bucle**: el último plano acaba en el encuadre del fotograma 0 (misma pose de cámara o el movimiento que desemboca en ella) y el contador vuelve a su valor inicial. Comprueba la unión con `--at` en el último fotograma y en el 0: puestos uno detrás del otro, no se tiene que notar el salto.
+- **Estilo**: cada plano dice qué es papel, qué tinta lleva cada cosa y qué único objeto va en rosa, según [ESTILO.md](ESTILO.md).
 - **Un solo movimiento protagonista por plano**; lo demás quieto. No repitas el mismo movimiento plano tras plano.
 - **Corta con la voz**: al empezar un grupo de captions o en la palabra acentuada, nunca a mitad de palabra.
 - **Primera persona a 1,6 m.** Vocabulario de cámara:
@@ -115,7 +142,8 @@ Reglas:
   - brillo, partículas o bloom de adorno
   - todo apareciendo con fundido a la vez
   - texto que se mueve mientras se lee
-  - fotograma 0 negro
+  - fotograma 0 negro o quieto
+  - fundido a negro, despedida o silencio al final (rompen el bucle)
 
 ## 4. Captions: voz y rótulos por separado (patrón de Remotion Captions)
 
@@ -151,6 +179,7 @@ Con el visto bueno, escribe `videos/<nombre>/scene.js` usando las skills `threej
   - Nada de estado entre fotogramas, `delta`, amortiguación acumulada ni `Math.random` sin semilla (usa `rng` de `engine/kit.js`).
   - Si usas `AnimationMixer`, llama a `mixer.setTime(shot.t)`, nunca a `update(delta)`. Esto manda sobre lo que diga `threejs-animation`.
 - **El motor es dueño del renderer**: 1080×1920, pixelRatio 1, sin bucle de animación ni ResizeObserver. Ignora esas partes de `threejs-scene`.
+- **Estilo "Papel Riso"**: materiales, contornos, desregistro, grano y animación a pasos salen de las recetas de [ESTILO.md](ESTILO.md). Mandan sobre los materiales PBR, sombras y luces realistas que propongan `threejs-lighting` y `threejs-scene`.
 - **No copies la estética de zach-d-films**: ni su cielo azul de estudio, ni sus muñecos cartoon, ni la onda roja, ni sus captions blancas de 1–3 palabras.
 - **Comprueba antes del render completo**: imágenes sueltas con `--at` en cada plano. Después, el render completo: la comprobación de determinismo tiene que pasar.
 
@@ -181,6 +210,8 @@ Con el visto bueno, escribe `videos/<nombre>/scene.js` usando las skills `threej
 ```
 
 `script.json` se queda con los rótulos y el sonido: `title`, `duration` (60 o más), `fov`, `fadeOut`, `voice`, `camera` (la pose inicial), `counter` y `sounds`. Cuando existe `captions.json`, no lleva `captions`.
+
+Para el bucle: `"fadeOut": 0`, `voice.lead` ≤ 0.05 y `voice.tail` 0. Como `vo.js` redondea `duration` al segundo de arriba, el último plano sigue moviéndose hasta el final (nunca se congela esperando) y la música o el ambiente no se cortan en seco: siguen al mismo volumen hasta el último fotograma.
 
 ## Entregables, en orden
 
