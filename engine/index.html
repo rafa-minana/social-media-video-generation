@@ -2,10 +2,15 @@
 <html>
 <head>
 <meta charset="utf-8">
-<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+<script type="importmap">{ "imports": {
+  "three": "/node_modules/three/build/three.module.js",
+  "three/addons/": "/node_modules/three/examples/jsm/"
+} }</script>
 <style>
   html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
   canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  /* styles that render at a lower internal resolution (lowpoly) are upscaled with hard pixels */
+  canvas.pixelated { image-rendering: pixelated; }
   .ui { position: absolute; left: 60px; right: 60px; text-align: center; color: #fff;
         font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 900; }
   #title { top: 150px; font-size: 64px; line-height: 1.1; }

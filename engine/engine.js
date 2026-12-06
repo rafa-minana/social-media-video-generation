@@ -10,11 +10,35 @@ const shotsJson = await optional('shots.json'), captionsJson = await optional('c
 // no scene.js yet = animatic: grey blockout world that labels each shot
 const { build } = await import(`/${dir}/scene.js`).catch(() => import('/engine/blockout.js'));
 
-const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+// optional visual style (engine/styles/<name>/style.js): ?style= wins over script.style; none = legacy look
+const styleName = new URLSearchParams(location.search).get('style') || script.style;
+const styleMod = styleName ? await import(`/engine/styles/${styleName}/style.js`) : null;
+const meta = styleMod?.meta ?? {};
+const [RW, RH] = meta.resolution ?? [W, H];
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: meta.antialias ?? true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
-renderer.setSize(W, H, false);
+renderer.setSize(RW, RH, false); // CSS keeps the canvas at 1080x1920; a smaller buffer is upscaled
+if (RW < W) canvas.classList.add('pixelated');
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(script.fov ?? 70, W / H, 0.1, 1e7);
+let camera;
+if (meta.projection === 'orthographic') {
+  const h = meta.orthoHeight ?? 10; // world units visible top to bottom
+  camera = new THREE.OrthographicCamera(-h * W / H / 2, h * W / H / 2, h / 2, -h / 2, 0.1, 1e5);
+} else {
+  camera = new THREE.PerspectiveCamera(script.fov ?? meta.fov ?? 70, W / H, 0.1, 1e7);
+}
+if (meta.css) document.head.append(Object.assign(document.createElement('style'), { textContent: meta.css }));
+if (meta.fonts) {
+  const base = `/engine/styles/${styleName}/`;
+  for (const [family, f] of Object.entries(meta.fonts)) {
+    const { url, weight = 'normal' } = typeof f === 'string' ? { url: f } : f;
+    const face = new FontFace(family, `url(${base}${url})`, { weight: String(weight) });
+    document.fonts.add(await face.load());
+  }
+}
+const style = styleMod ? styleMod.setup({ THREE, scene, camera, renderer, script, meta }) : null;
 
 const ease = {
   linear: x => x,
@@ -61,7 +85,7 @@ function counterAt(t) {
   return k[k.length - 1].value;
 }
 
-const world = build({ THREE, scene, camera, renderer, script, counterAt, shots });
+const world = build({ THREE, scene, camera, renderer, script, counterAt, shots, style });
 const $title = document.querySelector('#title span');
 const $label = document.querySelector('#counter .label');
 const $value = document.querySelector('#counter .value');
@@ -76,7 +100,9 @@ window.renderFrame = t => {
   camera.position.set(...cam.pos);
   camera.lookAt(...cam.look);
   const sh = shots?.find(s => t >= s.start && t < s.end) ?? shots?.at(-1);
-  world.update?.(t, sh && { ...sh, t: t - sh.start }); // shot-local time, like renderAt(t) per shot
+  const shot = sh && { ...sh, t: t - sh.start }; // shot-local time, like renderAt(t) per shot
+  style?.frame?.(t, shot);
+  world.update?.(t, shot);
 
   const ct = script.counter, key = ct.keys.findLast(k => k.t <= t) ?? ct.keys[0];
   const v = counterAt(t).toLocaleString('en-US', { maximumFractionDigits: ct.decimals ?? 0 });
@@ -87,16 +113,18 @@ window.renderFrame = t => {
 
   const c = captions.find(c => t >= c.start && t < c.end);
   // captions.json words: only words marked em get the accent, the rest stay plain
-  $caption.replaceChildren(...(c?.words ?? (c ? [{ text: c.text }] : [])).map((w, i) => {
+  // the space between words sits outside the spans, so a style can underline or box a word without its space
+  $caption.replaceChildren(...(c?.words ?? (c ? [{ text: c.text }] : [])).flatMap((w, i) => {
     const s = document.createElement('span');
-    s.textContent = (i ? ' ' : '') + w.text;
+    s.textContent = w.text;
     if (w.em) s.className = 'em';
-    return s;
+    return i ? [' ', s] : [s];
   }));
   const pop = c ? Math.min(1, (t - c.start) / 0.15) : 1;
   // pop-in via font-size, not transform: Chrome may keep a transformed layer's old raster between frames
-  $caption.style.fontSize = `${78 * (0.85 + 0.15 * ease.out(pop))}px`;
+  $caption.style.fontSize = `${(meta.captionSize ?? 78) * (0.85 + 0.15 * ease.out(pop))}px`;
 
-  renderer.render(scene, camera);
+  if (style?.render) style.render(renderer, scene, camera);
+  else renderer.render(scene, camera);
 };
 window.engineReady = true;

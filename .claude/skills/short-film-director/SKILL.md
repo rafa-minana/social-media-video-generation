@@ -1,6 +1,6 @@
 ---
 name: short-film-director
-description: Dirige un short vertical "what if" en primera persona (1080x1920, 30 fps, 60 s o más) a partir del guion aprobado en videos/<nombre>/GUION.md (lo escribe la skill scriptforge). Decide qué pasa en pantalla, adónde mira el espectador, cuándo se corta y qué texto aparece. Abre con una pregunta y 2 segundos en movimiento, cierra en bucle con el fotograma 0 y usa el estilo visual "Papel Riso". Entrega dos aperturas, un storyboard, un animatic barato, shots.json y captions.json para el motor Three.js del repo. Úsala cuando ya hay un tema elegido y antes de escribir scene.js o tocar Three.js.
+description: Dirige un short vertical "what if" en primera persona (1080x1920, 30 fps, 60 s o más) a partir del guion aprobado en videos/<nombre>/GUION.md (lo escribe la skill scriptforge). Decide qué pasa en pantalla, adónde mira el espectador, cuándo se corta y qué texto aparece. Abre con una pregunta y 2 segundos en movimiento, cierra en bucle con el fotograma 0 y usa el estilo visual que elija la persona (siempre se le pregunta; los estilos están en engine/styles/). Entrega dos aperturas, un storyboard, un animatic barato, shots.json y captions.json para el motor Three.js del repo. Úsala cuando ya hay un tema elegido y antes de escribir scene.js o tocar Three.js.
 ---
 
 # short-film-director
@@ -16,7 +16,7 @@ Las tres reglas de la casa (las mismas que en `scriptforge`):
 
 1. **Abre con una pregunta y en movimiento.** Los 2 primeros segundos son la pregunta-gancho de la voz sobre una imagen que ya se está moviendo en el fotograma 0.
 2. **Es un bucle.** El último plano acaba donde empieza el fotograma 0 y la última frase se completa con la pregunta del principio. Sin fundido a negro ni silencio al final.
-3. **Estilo "Papel Riso"**: lee [ESTILO.md](ESTILO.md) antes de describir cualquier plano. Manda sobre las elecciones estéticas de las skills `threejs-*`.
+3. **Un estilo por vídeo, elegido por la persona** (paso 1c). Su `engine/styles/<estilo>/STYLE.md` se lee antes de describir cualquier plano y manda sobre las elecciones estéticas de las skills `threejs-*`.
 
 ## 0. Entrada
 
@@ -78,6 +78,16 @@ Reglas:
 - Cifras en letra, como en `VOZ.txt`.
 - Un párrafo por bloque del guion, separados por línea en blanco.
 
+## 1c. Elige el estilo (pregunta siempre)
+
+**Antes de las aperturas, pregunta a la persona qué estilo quiere y para hasta que conteste.** No elijas tú uno en silencio, ni siquiera el de la casa: aunque el vídeo anterior fuera en `riso`, se pregunta otra vez.
+
+1. Lista los estilos disponibles leyendo el frontmatter (`label`, `description`, `bestFor`) de cada `engine/styles/*/STYLE.md`. No uses una lista de memoria: si alguien añadió un estilo, tiene que salir.
+2. Recomienda uno según el tema, con el motivo en una cláusula, y ponlo primero. Si hay herramienta de preguntas con botones, úsala (un botón por estilo, el recomendado primero).
+3. Con la respuesta, escribe `"style": "<nombre>"` en `script.json` (y `"styleOptions"` si el estilo las tiene, por ejemplo `{ "invert": true }` en `lineart`).
+4. Lee su `STYLE.md` entero: paleta, color de foco (`palette.focus`), cómo aparecen las cosas, texto y prohibiciones. Todo lo que sigue (aperturas, storyboard, subtítulos, `scene.js`) se escribe en ese estilo.
+5. Si la persona quiere comparar, renderiza el mismo plano en varios estilos con `node render.js videos/<nombre> --at 1.2 --style <otro>` (salen en `out/<nombre>-<otro>/stills/`).
+
 ## 2. Dos aperturas visuales
 
 Para la misma idea, dos aperturas distintas de 2 segundos. En las dos **la voz dice la pregunta-gancho del guion** (`gancho`); lo que cambia es la imagen. No son dos títulos para la misma película: cada una usa un recurso visual distinto. Recursos:
@@ -93,7 +103,7 @@ Para la misma idea, dos aperturas distintas de 2 segundos. En las dos **la voz d
 - En el fotograma 0 **ya hay movimiento**: la cámara está a mitad de un push, una caída o un giro, y algo del plano está cambiando (escala, posición, color). Nada de "quieta 0,5 s y luego…".
 - **Al menos dos cambios visuales** en esos 2 s: un corte duro, un cambio de escala grande, un objeto que entra con pop o un barrido de cámara. Lo ideal es un corte o un golpe justo en la palabra clave de la pregunta.
 - Movimiento rápido al principio y frenando hacia los 2 s (ease out): el ojo llega al foco justo cuando acaba la pregunta.
-- Lo que se mueve lleva el rosa flúor del estilo y está en la zona segura del foco.
+- Lo que se mueve lleva el color de foco del estilo (`palette.focus` en su STYLE.md) y está en la zona segura del foco.
 
 Cada apertura dice:
 
@@ -126,9 +136,9 @@ Reglas:
 - **Cada plano revela una cosa nueva**: un dato, una escala o una consecuencia. Si un plano no revela nada, fúndelo con otro o quítalo.
 - **Cada plano causa el siguiente**: "así que…", "lo que significa…". No son eslóganes en fila.
 - **Ritmo vertical**: algo nuevo cada 2–4 s y planos de 1,5–4 s. En 60 s salen unos 18–28 planos (la voz es rápida). Los planos de 0–2 s siguen las reglas de la apertura.
-- **Re-ganchos**: donde el guion reabre la curiosidad (hacia 0:20 y 0:35) hay un golpe visual: corte duro, cambio de escala o el rosa entrando en plano.
+- **Re-ganchos**: donde el guion reabre la curiosidad (hacia 0:20 y 0:35) hay un golpe visual: corte duro, cambio de escala o el color de foco entrando en plano.
 - **Bucle**: el último plano acaba en el encuadre del fotograma 0 (misma pose de cámara o el movimiento que desemboca en ella) y el contador vuelve a su valor inicial. Comprueba la unión con `--at` en el último fotograma y en el 0: puestos uno detrás del otro, no se tiene que notar el salto.
-- **Estilo**: cada plano dice qué es papel, qué tinta lleva cada cosa y qué único objeto va en rosa, según [ESTILO.md](ESTILO.md).
+- **Estilo**: cada plano dice de qué está hecha cada cosa, qué color lleva y qué único objeto va en el color de foco, según el `STYLE.md` del estilo elegido. Si el estilo usa ambientes por plano (`toon`), cada plano dice su `mood`.
 - **Un solo movimiento protagonista por plano**; lo demás quieto. No repitas el mismo movimiento plano tras plano.
 - **Corta con la voz**: al empezar un grupo de captions o en la palabra acentuada, nunca a mitad de palabra.
 - **Primera persona a 1,6 m.** Vocabulario de cámara:
@@ -150,7 +160,7 @@ Reglas:
 Hay dos capas que no se mezclan:
 
 - **Subtítulos de la voz** → `captions.json`. Solo lo que se dice, palabra a palabra, con los tiempos reales de la voz final.
-  - **Agrupa en páginas de 1–5 palabras** (unos 22 caracteres como máximo). Corta en la puntuación y no dejes una palabra corta colgando al final de un grupo (the, a, an, of, to, in, on, and, for, with, that).
+  - **Agrupa en páginas de 1–5 palabras** (unos 22 caracteres como máximo), o lo que marque el estilo: si su `style.js` trae `meta.captionWords` (por ejemplo 2 en `stickman`), ese es el máximo. Corta en la puntuación y no dejes una palabra corta colgando al final de un grupo (the, a, an, of, to, in, on, and, for, with, that).
   - **Resalta solo lo necesario**: como mucho una palabra con `"em": true` por grupo (la cifra, el sustantivo clave, el giro). Muchos grupos no llevan ninguna.
 - **Rótulos narrativos** → `script.json`: el título, el contador (`SECOND {v}`, `DAY {v}`, `YEAR {v}`) y nada más. Un rótulo nunca repite literalmente la frase que se oye.
 
@@ -170,7 +180,7 @@ node render.js videos/<nombre>                      # animatic completo → out/
 
 Enseña las imágenes y el animatic y **para hasta tener el visto bueno**. Las notas cambian solo los planos que tocan.
 
-## 6. Entrega al render (patrón zach-d-films, sin su estética)
+## 6. Entrega al render
 
 Con el visto bueno, escribe `videos/<nombre>/scene.js` usando las skills `threejs-*`:
 
@@ -179,8 +189,8 @@ Con el visto bueno, escribe `videos/<nombre>/scene.js` usando las skills `threej
   - Nada de estado entre fotogramas, `delta`, amortiguación acumulada ni `Math.random` sin semilla (usa `rng` de `engine/kit.js`).
   - Si usas `AnimationMixer`, llama a `mixer.setTime(shot.t)`, nunca a `update(delta)`. Esto manda sobre lo que diga `threejs-animation`.
 - **El motor es dueño del renderer**: 1080×1920, pixelRatio 1, sin bucle de animación ni ResizeObserver. Ignora esas partes de `threejs-scene`.
-- **Estilo "Papel Riso"**: materiales, contornos, desregistro, grano y animación a pasos salen de las recetas de [ESTILO.md](ESTILO.md). Mandan sobre los materiales PBR, sombras y luces realistas que propongan `threejs-lighting` y `threejs-scene`.
-- **No copies la estética de zach-d-films**: ni su cielo azul de estudio, ni sus muñecos cartoon, ni la onda roja, ni sus captions blancas de 1–3 palabras.
+- **Todo el aspecto sale del estilo**: `build({ THREE, scene, camera, style })` recibe el kit del estilo elegido. Materiales, contornos, fondo, luces, suelo, personas, tu mano y apariciones se crean con él (`style.mesh`, `style.backdrop()`, `style.lights()`, `style.ground()`, `style.person()`, `style.hands()`, `style.appear()`) y con los extras que documenta su `STYLE.md`. No crees `MeshStandardMaterial` ni `MeshPhysicalMaterial` a mano: `render.js` avisa si lo haces. El estilo manda sobre los materiales PBR, sombras y luces realistas que propongan `threejs-lighting` y `threejs-scene`. Contrato y ejemplos: [engine/styles/README.md](../../../engine/styles/README.md) y `videos/style-demo/scene.js`.
+- **No copies la estética de canales concretos**: ni cielos de estudio azules con muñecos brillantes y onda roja, ni personajes de otros. Los estilos son géneros; el contenido se inventa.
 - **Comprueba antes del render completo**: imágenes sueltas con `--at` en cada plano. Después, el render completo: la comprobación de determinismo tiene que pasar.
 
 ## Formatos (los dos usan el mismo reloj: frame / fps, fps = 30)
@@ -209,13 +219,14 @@ Con el visto bueno, escribe `videos/<nombre>/scene.js` usando las skills `threej
 }
 ```
 
-`script.json` se queda con los rótulos y el sonido: `title`, `duration` (60 o más), `fov`, `fadeOut`, `voice`, `camera` (la pose inicial), `counter` y `sounds`. Cuando existe `captions.json`, no lleva `captions`.
+`script.json` se queda con el estilo, los rótulos y el sonido: `style` (y `styleOptions` si hace falta), `title`, `duration` (60 o más), `fov`, `fadeOut`, `voice`, `camera` (la pose inicial), `counter` y `sounds`. Cuando existe `captions.json`, no lleva `captions`.
 
 Para el bucle: `"fadeOut": 0`, `voice.lead` ≤ 0.05 y `voice.tail` 0. Como `vo.js` redondea `duration` al segundo de arriba, el último plano sigue moviéndose hasta el final (nunca se congela esperando) y la música o el ambiente no se cortan en seco: siguen al mismo volumen hasta el último fotograma.
 
 ## Entregables, en orden
 
-1. `director/APERTURAS.md` (lo único + dos aperturas + voz para ElevenLabs) → elección
-2. `director/STORYBOARD.md` → `shots.json` + `captions.json` + `script.json`
-3. Animatic: imágenes con `--at` y `out/<nombre>.mp4` → visto bueno
-4. Solo entonces `scene.js` con las skills `threejs-*`, y el render final
+1. Estilo elegido por la persona → `"style"` en `script.json`
+2. `director/APERTURAS.md` (lo único + dos aperturas + voz para ElevenLabs) → elección
+3. `director/STORYBOARD.md` → `shots.json` + `captions.json` + `script.json`
+4. Animatic: imágenes con `--at` y `out/<nombre>.mp4` → visto bueno
+5. Solo entonces `scene.js` con las skills `threejs-*`, y el render final

@@ -1,0 +1,9 @@
+{
+  "fps": 30,
+  "shots": [
+    { "id": "P01-wide", "from": 0, "to": 120, "cut": "hard", "action": "the world: ground, sky, props in the palette", "camera": { "from": { "pos": [0, 2.4, 7.5], "look": [0, 0.8, 0] }, "pos": [0, 2.1, 6.2] } },
+    { "id": "P02-pop", "from": 120, "to": 240, "cut": "hard", "action": "the focus object appears", "camera": { "from": { "pos": [1.6, 1.6, 3.6], "look": [0, 1.0, 0] }, "pos": [1.2, 1.5, 3.0] } },
+    { "id": "P03-people", "from": 240, "to": 360, "cut": "hard", "action": "a person and your hand", "camera": { "from": { "pos": [-2.4, 1.6, 2.4], "look": [-2.4, 1.1, -1] }, "pos": [-2.4, 1.6, 1.8] } },
+    { "id": "P04-extras", "from": 360, "to": 1800, "cut": "hard", "action": "the style's own extras", "camera": { "from": { "pos": [40, 2.2, 8.5], "look": [40, 2.0, 0] }, "pos": [40, 2.0, 7.5] } }
+  ]
+}

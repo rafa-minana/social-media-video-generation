@@ -1,8 +1,8 @@
-// Usage: node render.js videos/<name> [--seconds 4] [--at 1.5,20,42]
+// Usage: node render.js videos/<name> [--seconds 4] [--at 1.5,20,42] [--style toon]
 // --at only saves stills at those times to out/<name>/stills/ (quick look, no video)
 // Renders every frame with headless Chrome, then ffmpeg joins frames + mixes sounds into out/<name>.mp4
 import { chromium } from 'playwright';
-import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
 import { join, resolve, basename } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
@@ -12,7 +12,10 @@ const dir = process.argv[2]?.replace(/\/$/, '');
 if (!dir) throw new Error('usage: node render.js videos/<name> [--seconds N]');
 const sIdx = process.argv.indexOf('--seconds');
 const atIdx = process.argv.indexOf('--at');
+const styleIdx = process.argv.indexOf('--style');
 const script = JSON.parse(readFileSync(join(root, dir, 'script.json'), 'utf8'));
+// visual style: --style overrides script.style (to try one video in another style); see engine/styles/README.md
+const styleName = styleIdx > 0 ? process.argv[styleIdx + 1] : script.style;
 
 // validate script.json before spending minutes rendering
 const fail = m => { throw new Error(`script.json: ${m}`); };
@@ -20,6 +23,17 @@ if (!script.title) fail('missing title');
 if (!script.counter?.keys?.length) fail('counter.keys missing');
 if (!(script.duration >= 60)) fail('duration must be >= 60 seconds');
 script.sounds.forEach(s => existsSync(join(root, s.file)) || fail(`sound not found: ${s.file}`));
+if (styleName) {
+  if (!existsSync(join(root, 'engine', 'styles', styleName, 'style.js'))) {
+    const have = readdirSync(join(root, 'engine', 'styles'), { withFileTypes: true })
+      .filter(d => d.isDirectory() && existsSync(join(root, 'engine', 'styles', d.name, 'style.js'))).map(d => d.name);
+    fail(`style "${styleName}" not found in engine/styles/ (available: ${have.join(', ')})`);
+  }
+  // a styled video gets its look from the style module, not from realistic materials made in scene.js
+  const scenePath = join(root, dir, 'scene.js');
+  const direct = existsSync(scenePath) && readFileSync(scenePath, 'utf8').match(/Mesh(Standard|Physical)Material/g);
+  if (direct) console.warn(`warning: scene.js creates ${direct.length} Mesh(Standard|Physical)Material directly; use the style kit (style.mesh / style.mat) so the look stays "${styleName}"`);
+}
 const readOptional = f => existsSync(join(root, dir, f)) ? JSON.parse(readFileSync(join(root, dir, f), 'utf8')) : null;
 const shotsJson = readOptional('shots.json'), captionsJson = readOptional('captions.json');
 if (shotsJson) {
@@ -47,10 +61,16 @@ if (!captionsJson) script.captions.forEach((c, i) => {
 
 const duration = sIdx > 0 ? Number(process.argv[sIdx + 1]) : script.duration;
 const frames = Math.round(duration * FPS);
-const name = basename(dir) + (sIdx > 0 ? `-test${duration}s` : '');
+const tag = styleIdx > 0 ? `-${styleName}` : ''; // --style renders land next to the normal ones, not over them
+const name = basename(dir) + tag + (sIdx > 0 ? `-test${duration}s` : '');
 const framesDir = join(root, 'out', name, 'frames');
 // --disable-partial-raster: text-stroke paints outside the repaint rect, so partial raster left stale pixels from earlier frames
-const browser = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--disable-partial-raster'] });
+// on Windows use the installed Chrome (no Playwright Chromium download) and Direct3D instead of Metal
+const win = process.platform === 'win32';
+const browser = await chromium.launch({
+  ...(win ? { channel: 'chrome' } : {}),
+  args: [`--use-angle=${win ? 'd3d11' : 'metal'}`, '--enable-gpu', '--ignore-gpu-blocklist', '--disable-partial-raster'],
+});
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
 page.on('pageerror', e => console.error('page error:', e));
 // serve the project folder on a fake origin so ES modules + fetch work without a server
@@ -58,7 +78,7 @@ await page.route('http://whatif.local/**', r => {
   const p = join(root, decodeURIComponent(new URL(r.request().url()).pathname));
   return p.startsWith(root) && existsSync(p) ? r.fulfill({ path: p }) : r.fulfill({ status: 404 });
 });
-await page.goto(`http://whatif.local/engine/index.html?video=${encodeURIComponent(dir)}`);
+await page.goto(`http://whatif.local/engine/index.html?video=${encodeURIComponent(dir)}${styleIdx > 0 ? `&style=${encodeURIComponent(styleName)}` : ''}`);
 await page.waitForFunction(() => window.engineReady, null, { timeout: 60000 });
 console.log('GPU:', await page.evaluate(() => {
   const gl = document.querySelector('canvas').getContext('webgl2');
@@ -70,10 +90,10 @@ const shot = async (t, path) => {
   return page.screenshot({ path, type: 'png' });
 };
 if (atIdx > 0) {
-  const stillsDir = join(root, 'out', basename(dir), 'stills');
+  const stillsDir = join(root, 'out', basename(dir) + tag, 'stills');
   mkdirSync(stillsDir, { recursive: true });
   for (const t of process.argv[atIdx + 1].split(',').map(Number)) await shot(t, join(stillsDir, `${t.toFixed(2)}.png`));
-  console.log(`stills in out/${basename(dir)}/stills/`);
+  console.log(`stills in out/${basename(dir) + tag}/stills/`);
   await browser.close();
   process.exit(0);
 }
