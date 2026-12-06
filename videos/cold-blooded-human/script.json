@@ -1,0 +1,214 @@
+{
+ "title": "What If You Were Cold-Blooded Like a Reptile?",
+ "duration": 60,
+ "fov": 70,
+ "fadeOut": 1.5,
+ "voice": {
+  "name": "Daniel",
+  "rate": 160
+ },
+ "camera": {
+  "pos": [
+   0,
+   1.6,
+   -0.5
+  ],
+  "look": [
+   0,
+   0.85,
+   -1.35
+  ]
+ },
+ "counter": {
+  "label": "FOOD",
+  "keys": [
+   {
+    "t": 0,
+    "value": 0,
+    "label": "FOOD",
+    "format": "10 : 1"
+   },
+   {
+    "t": 3.5,
+    "value": 0,
+    "show": false
+   },
+   {
+    "t": 5.1,
+    "value": 7,
+    "label": "TIME",
+    "format": "{v} AM",
+    "show": true
+   },
+   {
+    "t": 25.367,
+    "value": 7,
+    "label": "TIME",
+    "format": "{v} AM"
+   },
+   {
+    "t": 25.367,
+    "value": 0,
+    "label": "IN THE SUN",
+    "format": "{v} min"
+   },
+   {
+    "t": 28.733,
+    "value": 30,
+    "label": "IN THE SUN",
+    "format": "{v} min"
+   },
+   {
+    "t": 28.733,
+    "value": 30,
+    "show": false
+   },
+   {
+    "t": 30.333,
+    "value": 1,
+    "label": "ONE MEAL",
+    "format": "DAY {v}",
+    "show": true
+   },
+   {
+    "t": 33.533,
+    "value": 7,
+    "label": "ONE MEAL",
+    "format": "DAY {v}"
+   },
+   {
+    "t": 33.733,
+    "value": 7,
+    "show": false
+   },
+   {
+    "t": 35.3,
+    "value": 6,
+    "label": "TIME",
+    "format": "{v} PM",
+    "show": true
+   },
+   {
+    "t": 37.4,
+    "value": 9,
+    "label": "TIME",
+    "format": "{v} PM"
+   },
+   {
+    "t": 39.2,
+    "value": 9,
+    "show": false
+   },
+   {
+    "t": 41.7,
+    "value": 0,
+    "label": "YOUR BRAIN",
+    "format": "{v} %",
+    "show": true
+   },
+   {
+    "t": 42.533,
+    "value": 20,
+    "label": "YOUR BRAIN",
+    "format": "{v} %"
+   },
+   {
+    "t": 45.367,
+    "value": 20,
+    "show": false
+   },
+   {
+    "t": 50.1,
+    "value": 7,
+    "label": "TIME",
+    "format": "{v} AM",
+    "show": true
+   },
+   {
+    "t": 52.7,
+    "value": 7,
+    "label": "TIME",
+    "format": "{v} AM"
+   },
+   {
+    "t": 52.7,
+    "value": 0,
+    "label": "FOOD",
+    "format": "10 : 1"
+   }
+  ]
+ },
+ "sounds": [
+  {
+   "t": 0,
+   "file": "sounds/drone.wav",
+   "volume": 0.35
+  },
+  {
+   "t": 0.3,
+   "file": "videos/cold-blooded-human/vo/voz.mp3",
+   "volume": 1,
+   "vo": true
+  },
+  {
+   "t": 5.1,
+   "file": "sounds/whoosh.wav",
+   "volume": 0.5
+  },
+  {
+   "t": 7.733,
+   "file": "sounds/ice.wav",
+   "volume": 0.6
+  },
+  {
+   "t": 12.333,
+   "file": "sounds/wind.wav",
+   "volume": 0.6
+  },
+  {
+   "t": 13.967,
+   "file": "sounds/tick.wav",
+   "volume": 0.6
+  },
+  {
+   "t": 22.0,
+   "file": "sounds/whoosh.wav",
+   "volume": 0.5
+  },
+  {
+   "t": 25.367,
+   "file": "sounds/tick.wav",
+   "volume": 0.6
+  },
+  {
+   "t": 30.333,
+   "file": "sounds/tick.wav",
+   "volume": 0.6
+  },
+  {
+   "t": 35.3,
+   "file": "sounds/wind.wav",
+   "volume": 0.4
+  },
+  {
+   "t": 37.4,
+   "file": "sounds/ice.wav",
+   "volume": 0.5
+  },
+  {
+   "t": 41.7,
+   "file": "sounds/heartbeat.wav",
+   "volume": 0.5
+  },
+  {
+   "t": 45.367,
+   "file": "sounds/rumble.wav",
+   "volume": 0.5
+  },
+  {
+   "t": 52.7,
+   "file": "sounds/whoosh.wav",
+   "volume": 0.5
+  }
+ ]
+}

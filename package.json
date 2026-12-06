@@ -1,0 +1,12 @@
+{
+  "name": "whatif-shorts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "playwright": "^1.65.1",
+    "three": "^0.187.0"
+  }
+}

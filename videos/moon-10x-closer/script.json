@@ -1,0 +1,44 @@
+{
+  "title": "What if the Moon was 10x closer?",
+  "duration": 60,
+  "fov": 70,
+  "camera": { "pos": [0, 1.6, 0], "look": [0, 1.6, -100] },
+  "counter": {
+    "label": "MOON DISTANCE",
+    "unit": "km",
+    "decimals": 0,
+    "keys": [
+      { "t": 0, "value": 384400 },
+      { "t": 7, "value": 384400 },
+      { "t": 20, "value": 38440 }
+    ]
+  },
+  "captions": [
+    { "start": 0,  "end": 3,  "text": "Look up.",                                  "camera": { "look": [0, 6180, -19021], "ease": "inOut" } },
+    { "start": 3,  "end": 7,  "text": "Tonight it's 384,400 km away.",             "camera": { "pos": [0, 1.6, -5] } },
+    { "start": 7,  "end": 12, "text": "Now bring it 10x closer...",                "camera": { "pos": [0, 1.6, -12] } },
+    { "start": 12, "end": 16, "text": "It would look 10x wider.",                  "camera": { "pos": [0, 1.6, -16], "look": [0, 5500, -19021] } },
+    { "start": 16, "end": 21, "text": "And light up the night 100x brighter.",     "camera": { "look": [0, 6180, -19021] } },
+    { "start": 21, "end": 26, "text": "But its pull on Earth? 1,000x stronger.",   "camera": { "look": [60, 4, -60] } },
+    { "start": 26, "end": 31, "text": "Ocean tides hundreds of meters high.",      "camera": { "look": [-80, 1, -60] } },
+    { "start": 31, "end": 36, "text": "Coastal cities flooded. Twice a day.",      "camera": { "pos": [0, 1.6, -24], "look": [0, 1.6, -100] } },
+    { "start": 36, "end": 41, "text": "The ground itself would tide and crack.",   "camera": { "look": [0, -2, -20], "ease": "out" } },
+    { "start": 41, "end": 46, "text": "Earthquakes. Volcanoes. Everywhere.",       "camera": { "look": [40, 10, -100] } },
+    { "start": 46, "end": 51, "text": "And Earth's spin would brake, fast.",       "camera": { "look": [-40, 20, -100] } },
+    { "start": 51, "end": 56, "text": "Days would stretch longer and longer.",     "camera": { "pos": [0, 1.6, -30], "look": [0, 1.6, -100] } },
+    { "start": 56, "end": 60, "text": "Would you still want it closer?",           "camera": { "look": [0, 6180, -19021], "ease": "inOut" } }
+  ],
+  "sounds": [
+    { "t": 0,    "file": "sounds/drone.wav",  "volume": 0.6 },
+    { "t": 2.6,  "file": "sounds/whoosh.wav", "volume": 0.7 },
+    { "t": 3,    "file": "sounds/tick.wav",   "volume": 0.8 },
+    { "t": 7,    "file": "sounds/whoosh.wav", "volume": 0.9 },
+    { "t": 19.5, "file": "sounds/boom.wav",   "volume": 1.0 },
+    { "t": 21,   "file": "sounds/tick.wav",   "volume": 0.8 },
+    { "t": 26,   "file": "sounds/whoosh.wav", "volume": 0.8 },
+    { "t": 36,   "file": "sounds/boom.wav",   "volume": 0.9 },
+    { "t": 41,   "file": "sounds/boom.wav",   "volume": 0.9 },
+    { "t": 51,   "file": "sounds/whoosh.wav", "volume": 0.7 },
+    { "t": 56,   "file": "sounds/tick.wav",   "volume": 0.8 }
+  ]
+}

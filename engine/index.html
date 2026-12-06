@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .ui { position: absolute; left: 60px; right: 60px; text-align: center; color: #fff;
+        font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 900; }
+  #title { top: 150px; font-size: 64px; line-height: 1.1; }
+  #title span { background: #ffd400; color: #000; padding: 10px 26px; border-radius: 18px;
+                box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  #counter { top: 330px; }
+  #counter .label { display: block; font-size: 34px; letter-spacing: 6px; opacity: .85; text-shadow: 0 3px 12px #000; }
+  #counter .value { display: block; font-size: 110px; font-variant-numeric: tabular-nums;
+                    -webkit-text-stroke: 6px #000; paint-order: stroke fill; }
+  /* Shorts UI covers the bottom ~22%: captions sit just above it; bottom-anchored so a 2nd line grows upward */
+  #caption { bottom: 440px; font-size: 78px; line-height: 1.15;
+             -webkit-text-stroke: 10px #000; paint-order: stroke fill; }
+  #caption .em { color: #ffd400; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="title" class="ui"><span></span></div>
+<div id="counter" class="ui"><span class="label"></span><span class="value"></span></div>
+<div id="caption" class="ui"></div>
+<div id="fade" style="position:absolute;inset:0;background:#000;opacity:0"></div>
+<script type="module" src="/engine/engine.js"></script>
+</body>
+</html>
