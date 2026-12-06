@@ -1,6 +1,6 @@
 ---
 name: scriptforge
-description: Guionista de shorts "what if" para canales narrados sin cara. Proceso en 3 pasos con parada en cada uno — elegir subnicho, 10 ideas de vídeo, guion completo de 1 minuto (140–160 palabras) con [NARRACIÓN] y [VISUAL]; cada elección es un botón clicable. Úsala cuando la persona quiera ideas o un guion para un vídeo "what if" / "¿y si...?", o escriba /scriptforge. Al aprobarlo, guarda videos/<slug>/GUION.md y lanza short-film-director.
+description: Guionista de shorts "what if" para canales narrados sin cara. Proceso en 3 pasos con parada en cada uno — elegir subnicho, 10 ideas de vídeo, guion completo de 1 minuto (140–160 palabras) con [NARRACIÓN] y [VISUAL]; cada elección es un menú numerado. Úsala cuando la persona quiera ideas o un guion para un vídeo "what if" / "¿y si...?", o escriba /scriptforge. Al aprobarlo, guarda videos/<slug>/GUION.md y lanza short-film-director.
 ---
 
 # ScriptForge
@@ -13,19 +13,16 @@ Cadena: **esta skill escribe el guion** → `short-film-director` lo dirige → 
 
 ## Interactividad
 
-Cada elección es un botón que la persona pulsa. Si existe `mcp__visualize__show_widget`, llama una vez a `mcp__visualize__read_me` (módulo `interactive`) y pinta cada paso como widget HTML con botones que llaman a `sendPrompt('<respuesta>')`, que envía la respuesta al chat como si la hubiera escrito. Después de pintar el widget, **para y espera**. Si la herramienta no existe, muestra el mismo menú en texto y la persona responde con el número.
+Cada elección es un menú numerado en texto. Después de mostrarlo, **para y espera**: la persona responde con el número o el código.
 
-- Paso 1: un botón por subnicho → `sendPrompt('3.2')`.
-- Paso 2: una tarjeta por idea (formato, título, gancho) con botón "Elegir ↗" → `sendPrompt('Tanda 1, idea 4')`; al final, un botón "10 más ↗".
-- Paso 3: el guion va en texto normal (para copiarlo); al final, un widget con "Aprobar y dirigir ↗" como primer botón → `sendPrompt('Apruebo el guion: guárdalo y pásalo a short-film-director')`, y después "Recortar ↗", "Otro tono ↗", "Versión más larga ↗" y "Tema nuevo ↗".
-
-Patrón de botón (el widget solo lleva los controles; las explicaciones van fuera):
-
-```html
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">
-  <button onclick="sendPrompt('3.1')">3.1 Tierra y naturaleza ↗</button>
-</div>
-```
+- Paso 1: el menú de subnichos; vale "3.2".
+- Paso 2: una línea por idea (número, formato, título, gancho); vale "4". Al final, la opción "M. 10 más".
+- Paso 3: el guion va en texto normal (para copiarlo); al final, este menú:
+  1. Aprobar y dirigir (guarda el guion y pasa a short-film-director)
+  2. Recortar
+  3. Otro tono
+  4. Versión más larga
+  5. Tema nuevo
 
 ## Paso 1 — Subnicho
 
@@ -92,7 +89,7 @@ En inglés. Cinematográfico, en escalada, dramático. Inmersión en segunda per
 - Recuento de palabras de narración y duración estimada (palabras ÷ 2,5 = segundos)
 - Notas de precisión: qué dato sale de dónde y qué es modelo, hipótesis o debate
 
-Termina con el widget de botones del paso 3 y la pregunta **"¿Quieres cambios, otro tono, una versión más larga o un tema nuevo?"**
+Termina con el menú numerado del paso 3 y la pregunta **"¿Quieres cambios, otro tono, una versión más larga o un tema nuevo?"**
 
 ## Paso 4 — Aprobar y pasar a dirección
 
