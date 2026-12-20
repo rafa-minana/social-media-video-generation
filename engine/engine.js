@@ -121,11 +121,13 @@ window.renderFrame = t => {
   $value.textContent = (key.format ?? ct.format ?? '{v}' + (ct.unit ? ' ' + ct.unit : '')).replace('{v}', v);
   $label.textContent = key.label ?? ct.label;
   $counter.style.visibility = key.show === false ? 'hidden' : 'visible';
-  // meta.titleHold: the title is big during the hook, shrinks after titleHold s, and grows back just before the end so the loop has no jump.
-  // CSS reads it as --tk (0 = big, 1 = small); a font-size change, not a transform (see the caption pop below)
+  // meta.titleHold: the title is big during the hook and shrinks after titleHold s. Loop videos (no fadeOut) grow it back just before
+  // the end so the loop has no jump; closed endings (fadeOut > 0) keep it small. CSS reads it as --tk (0 = big, 1 = small);
+  // a font-size change, not a transform (see the caption pop below)
   if (meta.titleHold) {
     const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
-    document.documentElement.style.setProperty('--tk', (sm((t - meta.titleHold) / 0.35) * (1 - sm((t - script.duration + 0.4) / 0.35))).toFixed(4));
+    const regrow = script.fadeOut ? 0 : sm((t - script.duration + 0.4) / 0.35);
+    document.documentElement.style.setProperty('--tk', (sm((t - meta.titleHold) / 0.35) * (1 - regrow)).toFixed(4));
   }
   $fade.style.opacity = script.fadeOut ? Math.min(1, Math.max(0, (t - script.duration + script.fadeOut) / script.fadeOut)) : 0;
 

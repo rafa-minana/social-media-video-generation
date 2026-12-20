@@ -1,59 +1,98 @@
 ---
 name: mascota
-description: Bug, la mascota del canal: una pulga marrón rojiza (engine/mascot.js) que es la culpable de cada "what if" (borra, se come o cambia algo del mundo) y sale en TODOS los vídeos, en el fotograma 0 haciendo la travesura, en el último plano y en cameos pequeños. Úsala siempre que short-film-director escriba un storyboard o un scene.js, cuando la persona hable de "la mascota", "Bug" o "el bicho", o cuando haya que colocarla, animarla o cambiar su diseño.
+description: Los dos personajes fijos del canal - Milo, el niño de ~11 años que protagoniza y narra cada "What If Story" en primera persona (engine/hero.js), y Bug, la pulga marrón rojiza que vive en su capucha y le ayuda en el clímax con un gesto diminuto (engine/mascot.js). Los dos salen en TODOS los vídeos con el mismo diseño. Úsala siempre que short-film-director escriba un storyboard o un scene.js, cuando la persona hable de "Milo", "el protagonista", "la mascota", "Bug" o "el bicho", o cuando haya que colocarlos, animarlos o cambiar su diseño.
 ---
 
-# mascota: Bug, la pulga del canal
+# mascota: Milo y Bug
 
-Bug es la firma del canal y **el culpable de cada vídeo**: una pulga traviesa que borra, se come, encoge o cambia una cosa del mundo, y tú sufres las consecuencias. El espectador lo busca en cada vídeo y sabe que, si algo va mal, ha sido Bug. En los vídeos de costumbres no borra nada: te mete en la costumbre cambiando una cosa tuya por la de allí. Nació como la pulga que trae la peste en `videos/black-death-never`.
+Los dos personajes son la firma del canal: el espectador vuelve por ellos. **Milo** protagoniza y narra; **Bug** le acompaña. En cada vídeo cambia el mundo, nunca ellos.
 
-**Carácter:** travieso, no malvado. Nunca hace daño de verdad a nadie; disfruta del caos y pone cara de inocente cuando lo pillan.
+## Milo, el protagonista
 
-## Diseño (no lo cambies sin que la persona lo pida)
+Un niño de ~11 años que vive en un mundo distinto en cada vídeo y lo cuenta en primera persona ("My name is Milo."). Siempre se llama Milo y siempre es el mismo.
+
+**Carácter:** curioso, algo torpe, buena gente. En cada mundo le toca la peor versión de la regla y se burlan de él por eso; no se enfada, se avergüenza. En el clímax entiende algo que los demás no ven y su debilidad salva a todos. Nunca presume después.
+
+### Diseño (no lo cambies sin que la persona lo pida)
+
+- **Plastilina** (`clay`), proporciones de niño de dibujo: cabeza grande (~1/4 de la altura), cuerpo corto, piernas finas.
+- **Sudadera amarilla con capucha** (`#f2c14e`), siempre con la capucha bajada: es donde vive Bug. Pantalón azul vaquero, **zapatillas rojas**.
+- **Pelo castaño despeinado** con un remolino de punta en la coronilla; piel cálida; ojos grandes con brillo y cejas que hacen las caras, como Bug.
+- El mundo puede añadirle **un accesorio de ese mundo** (las botas de hierro, una cuerda en la cintura) encima de su ropa, nunca en lugar de ella. El accesorio suele ser la columna del vídeo.
+- Altura en escena: ~1,35 m. La cámara de Milo (primera persona) va a ~1,3 m.
+
+### Cómo se usa
+
+`engine/hero.js`, con el mismo contrato que `mascot.js`. Hoja de diseño: `node render.js videos/milo-sheet --at 0.5,4.5,10.5,18.5` (vueltas, 6 caras, hablar, 7 gestos y Bug en el hombro; `videos/` no está en git, así que la hoja solo existe en la copia donde se creó).
+
+```js
+import { makeMilo } from '/engine/hero.js';
+const milo = makeMilo({ style: S }); scene.add(milo);      // ~1,35 m, origen en los pies, mira hacia +z
+// cada fotograma, puro en t (todas las cantidades van de 0 a 1):
+milo.milo.update(t, { face: 'determined', look: [x, y], talk, walk, run, climb, point, wave, armsUp, crouch, lean, seed: 0 });
+milo.milo.hood.add(bug);                                   // Bug sobre el hombro derecho, junto a la capucha
+```
+
+- **Caras:** `happy`, `sad`, `scared`, `determined`, `wow`, `embarrassed`. Parpadea solo (nunca en t = 0, que es la miniatura).
+- **Cuerpo:** `walk` y `run` andan o corren en el sitio con el ciclo sacado de `t` (la escena mueve `milo.position`); `climb` trepa con brazos arriba alternos; `point` señala con la mano derecha; `wave` saluda; `armsUp` levanta los dos brazos; `crouch` se agacha; `lean` inclina el tronco; `talk` mueve la boca a ritmo de sílabas; `look` gira la cabeza y los ojos (`[0, 1]` mira abajo).
+- **Piezas sueltas** para poses a medida: `milo.milo.arms.l/r` (`sh`, `el`, `hand`), `legs.l/r` (`hp`, `kn`, `ft`), `head`, `neck`, `torso`, `hips`, `hands`. Si se tocan, se tocan después de `update()` en el mismo fotograma.
+
+### Dónde sale en cada vídeo
+
+1. **Desde el tiempo 5** ("My name is Milo.") en casi todos los planos de la historia. Antes no sale, salvo de espaldas o muy pequeño.
+2. **Primeros planos de su cara** en: la burla, la frase del mentor, el momento en que entiende y el final.
+3. **Cámara de Milo** (primera persona, con sus manos) en la catástrofe y el clímax.
+4. **El último plano** repite un encuadre suyo del tiempo 5, con lo que ha cambiado a la vista.
+
+### Voz
+
+Una sola voz de niño en ElevenLabs, la misma en todos los vídeos. Cuando la persona la elija, apunta aquí su nombre y su ID: `Voz de Milo: <pendiente>`.
+
+## Bug, el compañero
+
+Una pulga marrón rojiza que **vive en la capucha de Milo** y va casi siempre asomada sobre su hombro derecho. Sale en todos los vídeos, nunca habla y nunca resuelve la historia: en el clímax hace un gesto diminuto que ayuda (morder un nudo, tocar una campana, picar a alguien para despertarlo). El espectador lo busca en cada plano. Nació como la pulga que trae la peste en `videos/black-death-never` y fue el culpable de cada what if en el formato anterior.
+
+**Carácter:** travieso, no malvado. Reacciona a todo lo que le pasa a Milo: se asusta, se esconde, se ríe de los que se burlan, pone cara de orgullo al final.
+
+### Diseño (no lo cambies sin que la persona lo pida)
 
 - **Forma:** cuerpo de alubia marrón rojizo, con la grupa alta, tres bandas de segmento y la tripa más clara. Cabeza grande y redonda delante (la mitad del personaje: es la que actúa), con dos antenas con bolita y tres pelillos en la coronilla. Seis patas: las traseras grandes y en zeta (las de saltar).
-- **Cara de dibujo (la primera versión, la que eligió la persona):** ojos grandes blancos con pupila y brillo, cejas, boca y coloretes suaves. Las cejas y la boca hacen las caras. Una versión con cara de insecto (ojos negros, sin cejas) se probó y se descartó.
+- **Cara de dibujo:** ojos grandes blancos con pupila y brillo, cejas, boca y coloretes suaves. Las cejas y la boca hacen las caras.
 - **Colores reales de pulga:** marrón rojizo (`#7a3a1e`), cabeza `#8a4424`, patas marrón oscuro. No se pinta del color de foco del estilo.
-- **Tamaño adaptado a cada vídeo, siempre tirando a pequeño.** La escala se elige según el plano y el tema, para que se lea sin dominar:
-  - En un primer plano macro (cámara a un palmo del suelo): `scale` ~0.1 (≈10 cm), nunca más de 0.12.
-  - En un cameo de fondo: lo justo para que se vea la cara (0.1–0.3 según la distancia), en una esquina del plano y sin tapar al protagonista.
-  - En vídeos de escala grande (espacio, ciudades) sigue siendo pequeño en el plano: un detalle que el espectador encuentra.
-- Hoja de diseño: `videos/mascot-sheet` (`node render.js videos/mascot-sheet --at 1,7.3,12`).
+- **Siempre pequeño:**
+  - Sobre el hombro de Milo: `scale` 0.08 (del tamaño de su puño), en `milo.milo.hood`.
+  - En un macro (cámara a un palmo): `scale` ~0.1 (≈10 cm), nunca más de 0.12.
+- Hoja de diseño: `videos/mascot-sheet` (`node render.js videos/mascot-sheet --at 1,7.3,12`), si está en esta copia del repo.
 
-## Cómo se usa
+### Cómo se usa
 
 ```js
 import { makeBug, hopArc } from '/engine/mascot.js';
-const bug = makeBug({ style: S }); bug.scale.setScalar(0.1); scene.add(bug);
-// cada fotograma, puro en t (después de colocarlo):
-bug.bug.update(t, { face: 'grin', hop: k, crouch: 0..1, wave: 0..1, look: [x, y], seed: 0 });
-bug.position.y = suelo + hopArc(k, alto);   // la altura del salto la pone la escena
+const bug = makeBug({ style: S }); bug.scale.setScalar(0.1);
+milo.milo.hood.add(bug);                 // sobre el hombro de Milo; o scene.add(bug) en un macro
+// cada fotograma, puro en t:
+bug.bug.update(t, { face: 'scared', hop: k, crouch: 0..1, wave: 0..1, look: [x, y], seed: 0 });
+bug.position.y = suelo + hopArc(k, alto);   // solo fuera del hombro
 ```
 
-- Funciona en cualquier estilo: sus piezas salen de `style.mesh` (contorno en toon, plastilina en clay…). La cara es una textura propia.
+- Funciona en cualquier estilo: sus piezas salen de `style.mesh`. La cara es una textura propia.
 - **Caras:** `happy`, `grin`, `smug`, `wow`, `scared`, `sad`, `angry`, `wink`. Parpadea solo; `seed` desfasa el parpadeo entre copias.
-- **Cuerpo:**
-  - `hop` (0–1): fase del salto; se agacha al despegar y estira las patas en el aire.
-  - `crouch`: se prepara para saltar.
-  - `wave`: saluda con la pata delantera.
-  - `look`: gira la cabeza.
+- **Cuerpo:** `hop` (0–1, fase del salto), `crouch` (se prepara para saltar), `wave` (saluda con la pata delantera), `look` (gira la cabeza).
 - El origen está en sus pies y mira hacia +z. Para que mire a cámara: `obj.rotation.y = Math.atan2(camX - x, camZ - z)`.
 
-## Dónde sale en cada vídeo (obligatorio)
+### Dónde sale en cada vídeo (obligatorio)
 
-1. **Fotograma 0: Bug haciendo la travesura** que dice el guion (`bug` en `GUION.md`): mordiendo, empujando o tirando de la cosa, que ya se rompe, encoge o desaparece. Pequeño pero legible, en la zona del foco.
-2. **Cuando la voz lo nombra** ("Blame Bug."), un plano corto en el que se le ve claro: con la tripa llena, sonriendo, con la prueba en las patas.
-3. **Último plano:** Bug, a punto de repetirlo (mirando la siguiente cosa), vuelve a la misma pose y sitio que en el fotograma 0, así que cierra también el bucle (misma cara, `crouch` que sube hasta el valor del fotograma 0).
-4. **Dos o tres cameos en el medio:**
-   - Pequeño, en segundo plano, mirando cómo sufres lo que ha hecho: se ríe cuando tu apaño sale mal, silba cuando lo buscas, se esconde tras un objeto.
-   - Fuera de la franja de subtítulos y de la del título.
-   - Reacciona a lo que pasa (guiño cuando el chiste lo pide, cara de inocente cuando lo pillan).
-   - Los cameos sirven también de unión entre escenas (`short-film-director`, 3c).
+1. **Sobre el hombro de Milo** en cada plano de Milo, reaccionando con su cara a lo que pasa.
+2. **Cuando la voz lo presenta** ("This is Bug. Bug lives in my hood."), un macro suyo asomando de la capucha.
+3. **2–3 macros cómicos** en el medio: se ríe de los que se burlan de Milo, se esconde en la catástrofe, se tapa los ojos.
+4. **Su gesto en el clímax** (`bug` en la cabecera de `GUION.md`): un macro claro, con `stepFps: 30`, en el momento justo.
+5. **Último plano**: sobre su hombro, con cara de orgullo (`smug` o `wink`).
 
-En el storyboard (`short-film-director`, paso 3), cada plano donde sale lo dice en una línea: `- Bug: dónde, tamaño, cara`. Antes del render completo, comprueba con `--at` el fotograma 0, el último y cada cameo.
+En el storyboard (`short-film-director`, paso 3), cada plano donde sale lo dice en una línea: `- Bug: dónde, tamaño, cara`. Antes del render completo, comprueba con `--at` el plano de su presentación, su gesto del clímax y el último plano.
 
 ## Prohibido
 
-- Hacerlo grande o protagonista de un plano que no lo pide.
-- Añadirle manos, ropa u otros rasgos que no están en el diseño.
-- Cambiar su forma o su color por estilo o por vídeo.
+- Cambiar el diseño, la ropa o los colores de Milo o de Bug por estilo o por vídeo (el accesorio del mundo va encima).
+- Que Bug hable, que se haga grande o que resuelva la historia.
+- Que Milo presuma, dé lecciones o hable a cámara fuera de la narración.
+- Añadir a Bug manos, ropa u otros rasgos que no están en su diseño.

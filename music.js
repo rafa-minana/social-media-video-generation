@@ -6,7 +6,8 @@
 //   - theme: paleta de instrumentos y tempo (ver THEMES). Elige el que encaje con el tema del vídeo.
 //   - sections: desde qué plano (prefijo de shot.id) cambia el ánimo (ver MOODS). Sin sections, todo "calm".
 //   - volume: 0.13 por defecto (la intensidad de la casa: unos 17 dB por debajo de la voz). No lo subas sin que lo pidan.
-// Escribe videos/<name>/sfx/music.wav (dura script.duration y acaba en la tónica, para el bucle) y pone o
+// Escribe videos/<name>/sfx/music.wav (dura script.duration y acaba en la tónica; con script.fadeOut > 0, final cerrado:
+// la tónica se apaga en los últimos max(fadeOut, 1,5) s; sin fadeOut, corte limpio para el bucle) y pone o
 // actualiza su sonido en script.json: { t: 0, file: ".../sfx/music.wav", volume }.
 // Ejecútalo con la voz final ya puesta (después de vo.js o de la alineación de ElevenLabs): usa la duración y los planos.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -114,7 +115,7 @@ for (const sec of secs) {
   PAD(theme.pad, sec.t0 - 0.6, sec.t1 + 0.8, sec.mood === 'dark' || sec.mood === 'tense' ? [...padNotes, ROOT] : padNotes, 0.05 * (mood.pad ?? 1));
   let mel = ROOT + 24 + (mood.prog[0][1] === 'm' ? 3 : 4);
   for (let bar = 0, t = sec.t0; t < sec.t1 - 0.2; bar++, t += BAR) {
-    const last = t + BAR >= DUR - 0.01;                                        // el último compás del vídeo cae en la tónica (bucle)
+    const last = t + BAR >= DUR - 0.01;                                        // el último compás del vídeo cae en la tónica (bucle o final cerrado)
     const ch = last ? [0, mood.prog[0][1]] : mood.prog[bar % mood.prog.length], cn = chordNotes(ch);
     const inSec = tt => tt < sec.t1 - 0.05 && tt < DUR;
     NOTE[theme.bass](t, cn[0], 0.42, -0.2, BAR * 0.9);
@@ -141,6 +142,8 @@ for (const ch of [L, R]) for (let pass = 0; pass < 3; pass++) { let y = 0; const
 for (const [d, g] of [[0.031, 0.22], [0.047, 0.18], [0.071, 0.14], [0.113, 0.1], [0.167, 0.07]]) {
   const o = Math.round(d * SR); for (let i = N - 1; i >= o; i--) { L[i] += R[i - o] * g; R[i] += L[i - o] * g * 0.9; } }
 const fade = Math.round(0.03 * SR); for (let i = 0; i < fade; i++) { const k = i / fade; L[i] *= k; R[i] *= k; L[N - 1 - i] *= k; R[N - 1 - i] *= k; }
+// final cerrado (script.fadeOut > 0): la música se apaga sobre la tónica en vez de cortar
+if (script.fadeOut) { const n = Math.min(N, Math.round(Math.max(script.fadeOut, 1.5) * SR)); for (let i = 0; i < n; i++) { const k = (i / n) ** 1.5; L[N - 1 - i] *= k; R[N - 1 - i] *= k; } }
 // mismo nivel medio para todos los temas (-15.8 dB RMS: la música de black-death-never, aprobada a volume 0.13),
 // así la intensidad bajo la voz es la misma sea cual sea el tema; el pico nunca pasa de -1 dBFS
 let peak = 1e-9, sum = 0; for (let i = 0; i < N; i++) { peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i])); sum += L[i] * L[i] + R[i] * R[i]; }
