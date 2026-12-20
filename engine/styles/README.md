@@ -21,6 +21,7 @@ Sin `"style"`, el motor funciona como antes (modo antiguo): los vídeos viejos n
 |---|---|---|
 | [`riso`](riso/STYLE.md) | Diorama de papel recortado en risografía: 4 tintas, sombreado plano, tinta que hierve, desregistro, grano | El de la casa; cualquier "what if" |
 | [`toon`](toon/STYLE.md) | Personas planas con tinta gruesa en decorados 3D iluminados, con 7 ambientes de luz | Historia, oficios, experimentos, épocas |
+| [`clay`](clay/STYLE.md) | Plastilina en stop-motion (12 fps), sin tinta, miniatura con desenfoque; mismo kit que toon | Historia y "what if" cercanos y nostálgicos |
 | [`lowpoly`](lowpoly/STYLE.md) | PS1: 360×640 ampliado, vértices que tiemblan, tramado, niebla cálida | Nostalgia, historias tristes o raras |
 | [`voxel`](voxel/STYLE.md) | Mundo de bloques de 16 px que se construye solo | Construcción, escala, "bloque a bloque" |
 | [`flatvector`](flatvector/STYLE.md) | Vector plano en espacio violeta, planetas con media luna, etiquetas píldora | Ciencia, espacio, escalas cósmicas |

@@ -13,10 +13,11 @@
   canvas.pixelated { image-rendering: pixelated; }
   .ui { position: absolute; left: 60px; right: 60px; text-align: center; color: #fff;
         font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 900; }
-  #title { top: 150px; font-size: 64px; line-height: 1.1; }
-  #title span { background: #ffd400; color: #000; padding: 10px 26px; border-radius: 18px;
+  /* line-height leaves room for the pill padding plus a clear gap, so a 2-line title reads as two separate pills */
+  #title { top: 140px; font-size: 64px; line-height: 1.75; }
+  #title > span { background: #ffd400; color: #000; padding: 10px 26px; border-radius: 18px;
                 box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-  #counter { top: 330px; }
+  #counter { top: 392px; }
   #counter .label { display: block; font-size: 34px; letter-spacing: 6px; opacity: .85; text-shadow: 0 3px 12px #000; }
   #counter .value { display: block; font-size: 110px; font-variant-numeric: tabular-nums;
                     -webkit-text-stroke: 6px #000; paint-order: stroke fill; }

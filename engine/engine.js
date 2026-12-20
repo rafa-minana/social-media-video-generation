@@ -92,10 +92,16 @@ const $value = document.querySelector('#counter .value');
 const $caption = document.getElementById('caption');
 const $counter = document.getElementById('counter');
 const $fade = document.getElementById('fade');
-$title.textContent = script.title;
+// meta.titleKicker: "What If X?" (and "Why Are You X?") is drawn as a small kicker ("What If") over the main line, each in its own <b>
+const tm = meta.titleKicker && script.title.match(/^(what if|why (?:is|are|did|does) (?:your|you))\s+(.+)$/i);
+if (tm) $title.replaceChildren(...[['k', tm[1]], ['m', tm[2]]].map(([c, s]) => Object.assign(document.createElement('b'), { className: c, textContent: s })));
+else $title.textContent = script.title;
+document.body.dataset.style = meta.name ?? 'none';
 await document.fonts.ready;
 
-window.renderFrame = t => {
+// the 3D image: meta.stepFps (e.g. clay: 12) holds each pose for several frames, like stop-motion;
+// captions, counter and fade below keep the real clock so they stay in sync with the voice
+function drawScene(t) {
   const cam = cameraAt(t);
   camera.position.set(...cam.pos);
   camera.lookAt(...cam.look);
@@ -103,12 +109,24 @@ window.renderFrame = t => {
   const shot = sh && { ...sh, t: t - sh.start }; // shot-local time, like renderAt(t) per shot
   style?.frame?.(t, shot);
   world.update?.(t, shot);
+}
+
+window.renderFrame = t => {
+  // shot.stepFps overrides the style's step (e.g. 30 for a fast hook); never step back past the cut, so cuts land on their frame
+  const cur = shots?.find(s => t >= s.start - 1e-6 && t < s.end - 1e-6), step = cur?.stepFps ?? meta.stepFps;
+  drawScene(step ? Math.max(cur ? cur.start + 1e-6 : 0, Math.floor(t * step + 1e-6) / step) : t);
 
   const ct = script.counter, key = ct.keys.findLast(k => k.t <= t) ?? ct.keys[0];
   const v = counterAt(t).toLocaleString('en-US', { maximumFractionDigits: ct.decimals ?? 0 });
   $value.textContent = (key.format ?? ct.format ?? '{v}' + (ct.unit ? ' ' + ct.unit : '')).replace('{v}', v);
   $label.textContent = key.label ?? ct.label;
   $counter.style.visibility = key.show === false ? 'hidden' : 'visible';
+  // meta.titleHold: the title is big during the hook, shrinks after titleHold s, and grows back just before the end so the loop has no jump.
+  // CSS reads it as --tk (0 = big, 1 = small); a font-size change, not a transform (see the caption pop below)
+  if (meta.titleHold) {
+    const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+    document.documentElement.style.setProperty('--tk', (sm((t - meta.titleHold) / 0.35) * (1 - sm((t - script.duration + 0.4) / 0.35))).toFixed(4));
+  }
   $fade.style.opacity = script.fadeOut ? Math.min(1, Math.max(0, (t - script.duration + script.fadeOut) / script.fadeOut)) : 0;
 
   const c = captions.find(c => t >= c.start && t < c.end);

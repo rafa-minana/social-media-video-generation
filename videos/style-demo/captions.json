@@ -1,9 +1,0 @@
-{
-  "fps": 30,
-  "groups": [
-    { "from": 10, "to": 110, "words": [{ "text": "one", "from": 10, "to": 40 }, { "text": "world,", "from": 40, "to": 110, "em": true }] },
-    { "from": 130, "to": 230, "words": [{ "text": "one", "from": 130, "to": 160 }, { "text": "focus", "from": 160, "to": 230, "em": true }] },
-    { "from": 250, "to": 350, "words": [{ "text": "people", "from": 250, "to": 290 }, { "text": "and", "from": 290, "to": 310 }, { "text": "you", "from": 310, "to": 350 }] },
-    { "from": 370, "to": 470, "words": [{ "text": "and", "from": 370, "to": 400 }, { "text": "extras", "from": 400, "to": 470, "em": true }] }
-  ]
-}
