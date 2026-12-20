@@ -23,7 +23,7 @@ Una maqueta de plastilina fotografiada imagen a imagen. Es **el kit de toon con 
 
 Sin cajas ni contornos negros. Letra redonda Nunito (licencia OFL, en `fonts/`) en crema con relieve de plastilina:
 
-- **Título**: "WHAT IF" pequeño en coral encima de la pregunta, grande durante el gancho; a los 2,6 s (`meta.titleHold`) se encoge arriba y vuelve a crecer en el último 0,4 s para que el bucle no salte.
+- **Título**: "WHAT IF" pequeño en coral encima de la pregunta, grande durante el gancho; a los 2,6 s (`meta.titleHold`) se encoge arriba. En los vídeos con bucle (`fadeOut: 0`) vuelve a crecer en el último 0,4 s; con final cerrado se queda pequeño.
 - **Contador**: el mismo relieve, sin contorno.
 - **Subtítulos**: crema con un contorno fino marrón oscuro y una sombra suave; la palabra resaltada, en amarillo.
 
@@ -34,6 +34,7 @@ La de toon (`palette`): crema, azul, amarillo, rojo, verde, madera y piedra, má
 ## Cómo se anima
 
 - Igual que toon: `person()`, `poses`, `mixPose`, `walkPose`, `rat()`, `cat()`, `world.*`, `appear()`.
+- Los mundos base de What If Stories (pueblo costero, bosque, ciudad) están en `engine/sets/` y se construyen con `mesh(…, { set: true })`, así que salen en plastilina. Milo está en `engine/hero.js`.
 - El paso a 12 fps lo hace el motor: `scene.js` no tiene que hacer nada. Subtítulos, contador y voz siguen el reloj real.
 - `style.tilt.uAmt` (7 por defecto) cambia la fuerza del desenfoque de miniatura; `style.tilt.uFull` (0 por defecto, hasta 1) lo extiende a toda la imagen para planos de "no ves" (vuelve a ponerlo a 0 en cada fotograma); `style.grade` el color.
 
