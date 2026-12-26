@@ -93,7 +93,7 @@ const $caption = document.getElementById('caption');
 const $counter = document.getElementById('counter');
 const $fade = document.getElementById('fade');
 // meta.titleKicker: "What If X?" (and "Why Are You X?") is drawn as a small kicker ("What If") over the main line, each in its own <b>
-const tm = meta.titleKicker && script.title.match(/^(what if|why (?:is|are|did|does) (?:your|you))\s+(.+)$/i);
+const tm = meta.titleKicker && script.title.match(/^(what if|why (?:is|are|did|does) (?:your|you)|why(?= japanese))\s+(.+)$/i);
 if (tm) $title.replaceChildren(...[['k', tm[1]], ['m', tm[2]]].map(([c, s]) => Object.assign(document.createElement('b'), { className: c, textContent: s })));
 else $title.textContent = script.title;
 document.body.dataset.style = meta.name ?? 'none';
@@ -114,7 +114,8 @@ function drawScene(t) {
 window.renderFrame = t => {
   // shot.stepFps overrides the style's step (e.g. 30 for a fast hook); never step back past the cut, so cuts land on their frame
   const cur = shots?.find(s => t >= s.start - 1e-6 && t < s.end - 1e-6), step = cur?.stepFps ?? meta.stepFps;
-  drawScene(step ? Math.max(cur ? cur.start + 1e-6 : 0, Math.floor(t * step + 1e-6) / step) : t);
+  const sceneT = step ? Math.max(cur ? cur.start + 1e-6 : 0, Math.floor(t * step + 1e-6) / step) : t;
+  drawScene(sceneT);
 
   const ct = script.counter, key = ct.keys.findLast(k => k.t <= t) ?? ct.keys[0];
   const v = counterAt(t).toLocaleString('en-US', { maximumFractionDigits: ct.decimals ?? 0 });
@@ -146,5 +147,10 @@ window.renderFrame = t => {
 
   if (style?.render) style.render(renderer, scene, camera);
   else renderer.render(scene, camera);
+  // everything this frame's pixels depend on: render.js copies the previous image when two frames in a row share it
+  return [sceneT, $value.textContent, $label.textContent, $counter.style.visibility,
+    document.documentElement.style.getPropertyValue('--tk'), $fade.style.opacity, $caption.innerHTML, $caption.style.fontSize].join('|');
 };
+// read-only handles for the contact checker (.claude/skills/short-film-director/contacts.mjs)
+window.__debug = { THREE, scene, camera, shots };
 window.engineReady = true;

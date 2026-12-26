@@ -9,6 +9,10 @@ Cadena: `scriptforge` escribe → `short-film-director` dirige y renderiza → *
 
 Todo lo que ve el público va **en inglés**. Las explicaciones a la persona, en castellano. Esta skill prepara la ficha; **no sube ni publica nada**.
 
+**Si `GUION.md` dice `formato: consejos absurdos`**: el título es `What to Do If…` + 1 emoji; la descripción cuenta la situación y la burrada, y avisa de que es una broma; la miniatura es la del kit (`videos/_consejos/thumb.js`), con Bug y sin Milo. No se suben pistas de audio dobladas ni títulos traducidos: el canal va dirigido a Estados Unidos.
+
+**Si `GUION.md` dice `modo: japon`** (la serie actual): el título es `Why Japanese…` + 1 emoji, y los alternativos también; la primera línea de la descripción es la rareza, con `Fact check:` y las fuentes por su nombre; la miniatura lleva a Bug con el objeto del vídeo, sin Milo; la lista es `Only in Japan`; categoría Educación; y a las 48 h se compara con 1.267 vistas de mediana y 66–69 % de "se quedaron a verlo". Lo demás sigue igual.
+
 ## 1. Lee el vídeo
 
 - `videos/<nombre>/VOZ.txt`: lo que se dice de verdad. La ficha no promete nada que no salga en el vídeo.

@@ -93,7 +93,7 @@ export function setup({ scene, camera, renderer }) {
   function person({ color = PAL.blue, pose = 'stand', face = {}, seed = 0, talking = false, ...outfit } = {}) {
     const h = C.makeToon({ ...outfit, color: typeof color === 'number' ? hex(color) : color });
     h.pose(C.POSES[pose] ?? C.POSES.stand);
-    h.root.userData.toon = h;
+    h.root.userData.toon = h; h.root.userData.entity ??= 'person';   // for the contact checker
     // idle life: blink and (optionally) talk, both pure in t
     h.root.update = t => {
       h.setFace({ ...face, eyes: C.blink(t, seed) ? 'closed' : (face.eyes ?? 'open'), open: talking ? C.talk(t, 1, seed) : (face.open ?? 0) });

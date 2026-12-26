@@ -1,0 +1,363 @@
+{
+ "style": "clay",
+ "title": "What to Do If You Wake Up on a Stranger's Shoulder",
+ "duration": 33.17,
+ "fov": 60,
+ "fadeOut": 0,
+ "voice": {
+  "name": "ElevenLabs",
+  "rate": 0,
+  "lead": 0,
+  "tail": 0
+ },
+ "camera": {
+  "pos": [
+   0,
+   1.3,
+   2.9
+  ],
+  "look": [
+   0,
+   1.05,
+   0
+  ]
+ },
+ "counter": {
+  "label": "",
+  "keys": [
+   {
+    "t": 0,
+    "value": 0,
+    "show": false
+   },
+   {
+    "t": 33.17,
+    "value": 0,
+    "show": false
+   }
+  ]
+ },
+ "sounds": [
+  {
+   "t": 0,
+   "file": "videos/bus-shoulder/sfx/music.wav",
+   "volume": 0.13
+  },
+  {
+   "t": 0,
+   "file": "videos/bus-shoulder/vo/voz.mp3",
+   "volume": 1,
+   "vo": true
+  },
+  {
+   "t": 0,
+   "file": "videos/_consejos/sfx/engine.wav",
+   "volume": 0.04
+  },
+  {
+   "t": 0,
+   "file": "videos/_consejos/sfx/snore.wav",
+   "volume": 0.06
+  },
+  {
+   "t": 0.25,
+   "file": "videos/_consejos/sfx/pop.wav",
+   "volume": 0.13
+  },
+  {
+   "t": 0.27,
+   "file": "sounds/thud.wav",
+   "volume": 0.11
+  },
+  {
+   "t": 0.3,
+   "file": "videos/_consejos/sfx/record.wav",
+   "volume": 0.06
+  },
+  {
+   "t": 1,
+   "file": "videos/_consejos/sfx/gulp.wav",
+   "volume": 0.07
+  },
+  {
+   "t": 2.15,
+   "file": "videos/_consejos/sfx/pop.wav",
+   "volume": 0.09
+  },
+  {
+   "t": 2.4,
+   "file": "videos/_consejos/sfx/pop.wav",
+   "volume": 0.09
+  },
+  {
+   "t": 2.65,
+   "file": "videos/_consejos/sfx/pop.wav",
+   "volume": 0.09
+  },
+  {
+   "t": 2.9,
+   "file": "videos/_consejos/sfx/pop.wav",
+   "volume": 0.09
+  },
+  {
+   "t": 3.3,
+   "file": "sounds/heartbeat.wav",
+   "volume": 0.11
+  },
+  {
+   "t": 3.983,
+   "file": "videos/_consejos/sfx/boing.wav",
+   "volume": 0.08
+  },
+  {
+   "t": 4.533,
+   "file": "videos/_consejos/sfx/giggle.wav",
+   "volume": 0.07
+  },
+  {
+   "t": 4.933,
+   "file": "videos/_consejos/sfx/ding.wav",
+   "volume": 0.09
+  },
+  {
+   "t": 5.817,
+   "file": "videos/_consejos/sfx/buzzer.wav",
+   "volume": 0.06
+  },
+  {
+   "t": 5.967,
+   "file": "sounds/thud.wav",
+   "volume": 0.11
+  },
+  {
+   "t": 6.367,
+   "file": "videos/_consejos/sfx/squeak.wav",
+   "volume": 0.07
+  },
+  {
+   "t": 7.367,
+   "file": "videos/_consejos/sfx/snore.wav",
+   "volume": 0.1
+  },
+  {
+   "t": 8.067,
+   "file": "videos/_consejos/sfx/whooshlow.wav",
+   "volume": 0.05
+  },
+  {
+   "t": 8.817,
+   "file": "videos/_consejos/sfx/creak.wav",
+   "volume": 0.08
+  },
+  {
+   "t": 9.367,
+   "file": "sounds/heartbeat.wav",
+   "volume": 0.11
+  },
+  {
+   "t": 9.867,
+   "file": "videos/_consejos/sfx/gulp.wav",
+   "volume": 0.06
+  },
+  {
+   "t": 10.553,
+   "file": "videos/_consejos/sfx/engine.wav",
+   "volume": 0.1
+  },
+  {
+   "t": 10.833,
+   "file": "sounds/whoosh.wav",
+   "volume": 0.11
+  },
+  {
+   "t": 11.733,
+   "file": "videos/_consejos/sfx/buzzer.wav",
+   "volume": 0.06
+  },
+  {
+   "t": 11.783,
+   "file": "videos/_consejos/sfx/pop.wav",
+   "volume": 0.1
+  },
+  {
+   "t": 12.683,
+   "file": "videos/_consejos/sfx/jingle.wav",
+   "volume": 0.1
+  },
+  {
+   "t": 12.733,
+   "file": "sounds/bell.wav",
+   "volume": 0.05
+  },
+  {
+   "t": 13.717,
+   "file": "videos/_consejos/sfx/crowd.wav",
+   "volume": 0.08
+  },
+  {
+   "t": 14.067,
+   "file": "videos/_consejos/sfx/steps.wav",
+   "volume": 0.06
+  },
+  {
+   "t": 14.817,
+   "file": "videos/_consejos/sfx/creak.wav",
+   "volume": 0.08
+  },
+  {
+   "t": 15.387,
+   "file": "sounds/boom.wav",
+   "volume": 0.13
+  },
+  {
+   "t": 15.407,
+   "file": "videos/_consejos/sfx/slam.wav",
+   "volume": 0.09
+  },
+  {
+   "t": 16.267,
+   "file": "videos/_consejos/sfx/shutter.wav",
+   "volume": 0.1
+  },
+  {
+   "t": 16.667,
+   "file": "videos/_consejos/sfx/shutter.wav",
+   "volume": 0.09
+  },
+  {
+   "t": 16.967,
+   "file": "videos/_consejos/sfx/crowd.wav",
+   "volume": 0.05
+  },
+  {
+   "t": 17.45,
+   "file": "videos/_consejos/sfx/register.wav",
+   "volume": 0.1
+  },
+  {
+   "t": 18,
+   "file": "videos/_consejos/sfx/coin.wav",
+   "volume": 0.08
+  },
+  {
+   "t": 18.4,
+   "file": "videos/_consejos/sfx/stamp.wav",
+   "volume": 0.09
+  },
+  {
+   "t": 19.117,
+   "file": "videos/_consejos/sfx/tap.wav",
+   "volume": 0.1
+  },
+  {
+   "t": 20.167,
+   "file": "videos/_consejos/sfx/tap.wav",
+   "volume": 0.1
+  },
+  {
+   "t": 20.467,
+   "file": "videos/_consejos/sfx/pop.wav",
+   "volume": 0.08
+  },
+  {
+   "t": 21.783,
+   "file": "sounds/wind.wav",
+   "volume": 0.08
+  },
+  {
+   "t": 22.033,
+   "file": "videos/_consejos/sfx/creak.wav",
+   "volume": 0.05
+  },
+  {
+   "t": 23.4,
+   "file": "videos/_consejos/sfx/creak.wav",
+   "volume": 0.07
+  },
+  {
+   "t": 24.05,
+   "file": "videos/_consejos/sfx/pop.wav",
+   "volume": 0.11
+  },
+  {
+   "t": 24.967,
+   "file": "videos/_consejos/sfx/crack.wav",
+   "volume": 0.1
+  },
+  {
+   "t": 25.167,
+   "file": "videos/_consejos/sfx/puff.wav",
+   "volume": 0.07
+  },
+  {
+   "t": 25.817,
+   "file": "videos/_consejos/sfx/squeak.wav",
+   "volume": 0.05
+  },
+  {
+   "t": 27.033,
+   "file": "videos/_consejos/sfx/tick.wav",
+   "volume": 0.09
+  },
+  {
+   "t": 27.433,
+   "file": "videos/_consejos/sfx/tick.wav",
+   "volume": 0.09
+  },
+  {
+   "t": 27.833,
+   "file": "videos/_consejos/sfx/tick.wav",
+   "volume": 0.09
+  },
+  {
+   "t": 28.433,
+   "file": "videos/_consejos/sfx/snore.wav",
+   "volume": 0.1
+  },
+  {
+   "t": 29.753,
+   "file": "videos/_consejos/sfx/pat.wav",
+   "volume": 0.13
+  },
+  {
+   "t": 29.773,
+   "file": "sounds/thud.wav",
+   "volume": 0.1
+  },
+  {
+   "t": 30.833,
+   "file": "videos/_consejos/sfx/pop.wav",
+   "volume": 0.08
+  },
+  {
+   "t": 31.083,
+   "file": "videos/_consejos/sfx/pop.wav",
+   "volume": 0.08
+  },
+  {
+   "t": 31.333,
+   "file": "videos/_consejos/sfx/pop.wav",
+   "volume": 0.08
+  },
+  {
+   "t": 31.583,
+   "file": "videos/_consejos/sfx/pop.wav",
+   "volume": 0.08
+  },
+  {
+   "t": 31.033,
+   "file": "sounds/gasp.wav",
+   "volume": 0.07
+  },
+  {
+   "t": 31.933,
+   "file": "videos/_consejos/sfx/gulp.wav",
+   "volume": 0.08
+  },
+  {
+   "t": 32.567,
+   "file": "videos/_consejos/sfx/engine.wav",
+   "volume": 0.04
+  }
+ ]
+}

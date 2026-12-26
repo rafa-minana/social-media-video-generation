@@ -1,0 +1,777 @@
+{
+ "fps": 30,
+ "groups": [
+  {
+   "from": 0,
+   "to": 21,
+   "words": [
+    {
+     "text": "If",
+     "from": 0,
+     "to": 4
+    },
+    {
+     "text": "you",
+     "from": 4,
+     "to": 10
+    },
+    {
+     "text": "wake",
+     "from": 10,
+     "to": 17
+    },
+    {
+     "text": "up",
+     "from": 17,
+     "to": 21,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 21,
+   "to": 63,
+   "words": [
+    {
+     "text": "on",
+     "from": 21,
+     "to": 25
+    },
+    {
+     "text": "a",
+     "from": 25,
+     "to": 28
+    },
+    {
+     "text": "stranger's",
+     "from": 28,
+     "to": 47
+    },
+    {
+     "text": "shoulder,",
+     "from": 47,
+     "to": 63,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 63,
+   "to": 92,
+   "words": [
+    {
+     "text": "and",
+     "from": 63,
+     "to": 69
+    },
+    {
+     "text": "the",
+     "from": 69,
+     "to": 77
+    },
+    {
+     "text": "whole",
+     "from": 77,
+     "to": 86,
+     "em": true
+    },
+    {
+     "text": "bus",
+     "from": 86,
+     "to": 92
+    }
+   ]
+  },
+  {
+   "from": 92,
+   "to": 118,
+   "words": [
+    {
+     "text": "is",
+     "from": 92,
+     "to": 97
+    },
+    {
+     "text": "watching...",
+     "from": 97,
+     "to": 118,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 118,
+   "to": 133,
+   "words": [
+    {
+     "text": "sit",
+     "from": 118,
+     "to": 127,
+     "em": true
+    },
+    {
+     "text": "up,",
+     "from": 127,
+     "to": 133
+    }
+   ]
+  },
+  {
+   "from": 133,
+   "to": 173,
+   "words": [
+    {
+     "text": "and",
+     "from": 133,
+     "to": 141
+    },
+    {
+     "text": "say",
+     "from": 141,
+     "to": 150
+    },
+    {
+     "text": "sorry.",
+     "from": 150,
+     "to": 173,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 173,
+   "to": 202,
+   "words": [
+    {
+     "text": "Do",
+     "from": 173,
+     "to": 178
+    },
+    {
+     "text": "NOT",
+     "from": 178,
+     "to": 184,
+     "em": true
+    },
+    {
+     "text": "keep",
+     "from": 184,
+     "to": 193
+    },
+    {
+     "text": "your",
+     "from": 193,
+     "to": 202
+    }
+   ]
+  },
+  {
+   "from": 202,
+   "to": 218,
+   "words": [
+    {
+     "text": "eyes",
+     "from": 202,
+     "to": 209,
+     "em": true
+    },
+    {
+     "text": "shut,",
+     "from": 209,
+     "to": 218
+    }
+   ]
+  },
+  {
+   "from": 218,
+   "to": 242,
+   "words": [
+    {
+     "text": "and",
+     "from": 218,
+     "to": 223
+    },
+    {
+     "text": "pretend",
+     "from": 223,
+     "to": 233
+    },
+    {
+     "text": "you're",
+     "from": 233,
+     "to": 242
+    }
+   ]
+  },
+  {
+   "from": 242,
+   "to": 260,
+   "words": [
+    {
+     "text": "still",
+     "from": 242,
+     "to": 250
+    },
+    {
+     "text": "asleep.",
+     "from": 250,
+     "to": 260,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 260,
+   "to": 287,
+   "words": [
+    {
+     "text": "Because",
+     "from": 260,
+     "to": 273
+    },
+    {
+     "text": "he's",
+     "from": 273,
+     "to": 281,
+     "em": true
+    },
+    {
+     "text": "too",
+     "from": 281,
+     "to": 287
+    }
+   ]
+  },
+  {
+   "from": 287,
+   "to": 316,
+   "words": [
+    {
+     "text": "polite",
+     "from": 287,
+     "to": 298,
+     "em": true
+    },
+    {
+     "text": "to",
+     "from": 298,
+     "to": 302
+    },
+    {
+     "text": "move.",
+     "from": 302,
+     "to": 316
+    }
+   ]
+  },
+  {
+   "from": 316,
+   "to": 349,
+   "words": [
+    {
+     "text": "He",
+     "from": 316,
+     "to": 320
+    },
+    {
+     "text": "misses",
+     "from": 320,
+     "to": 331
+    },
+    {
+     "text": "his",
+     "from": 331,
+     "to": 337
+    },
+    {
+     "text": "stop.",
+     "from": 337,
+     "to": 349,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 349,
+   "to": 379,
+   "words": [
+    {
+     "text": "Then",
+     "from": 349,
+     "to": 358
+    },
+    {
+     "text": "his",
+     "from": 358,
+     "to": 364
+    },
+    {
+     "text": "job.",
+     "from": 364,
+     "to": 379,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 379,
+   "to": 410,
+   "words": [
+    {
+     "text": "Then",
+     "from": 379,
+     "to": 389
+    },
+    {
+     "text": "Christmas.",
+     "from": 389,
+     "to": 410,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 410,
+   "to": 443,
+   "words": [
+    {
+     "text": "The",
+     "from": 410,
+     "to": 415
+    },
+    {
+     "text": "driver",
+     "from": 415,
+     "to": 425
+    },
+    {
+     "text": "retires.",
+     "from": 425,
+     "to": 443,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 443,
+   "to": 468,
+   "words": [
+    {
+     "text": "They",
+     "from": 443,
+     "to": 451
+    },
+    {
+     "text": "put",
+     "from": 451,
+     "to": 457
+    },
+    {
+     "text": "the",
+     "from": 457,
+     "to": 463
+    },
+    {
+     "text": "bus",
+     "from": 463,
+     "to": 468
+    }
+   ]
+  },
+  {
+   "from": 468,
+   "to": 485,
+   "words": [
+    {
+     "text": "in",
+     "from": 468,
+     "to": 472
+    },
+    {
+     "text": "a",
+     "from": 472,
+     "to": 473
+    },
+    {
+     "text": "MUSEUM.",
+     "from": 473,
+     "to": 485,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 485,
+   "to": 519,
+   "words": [
+    {
+     "text": "With",
+     "from": 485,
+     "to": 493
+    },
+    {
+     "text": "you",
+     "from": 493,
+     "to": 505
+    },
+    {
+     "text": "two",
+     "from": 505,
+     "to": 506,
+     "em": true
+    },
+    {
+     "text": "in",
+     "from": 506,
+     "to": 509
+    },
+    {
+     "text": "it.",
+     "from": 509,
+     "to": 519
+    }
+   ]
+  },
+  {
+   "from": 519,
+   "to": 561,
+   "words": [
+    {
+     "text": "Tickets",
+     "from": 519,
+     "to": 541
+    },
+    {
+     "text": "are",
+     "from": 541,
+     "to": 550
+    },
+    {
+     "text": "nineteen",
+     "from": 550,
+     "to": 561,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 561,
+   "to": 572,
+   "words": [
+    {
+     "text": "dollars.",
+     "from": 561,
+     "to": 572
+    }
+   ]
+  },
+  {
+   "from": 572,
+   "to": 602,
+   "words": [
+    {
+     "text": "And",
+     "from": 572,
+     "to": 578
+    },
+    {
+     "text": "the",
+     "from": 578,
+     "to": 584
+    },
+    {
+     "text": "guide",
+     "from": 584,
+     "to": 594,
+     "em": true
+    },
+    {
+     "text": "says,",
+     "from": 594,
+     "to": 602
+    }
+   ]
+  },
+  {
+   "from": 602,
+   "to": 639,
+   "words": [
+    {
+     "text": "\"Nobody",
+     "from": 602,
+     "to": 614,
+     "em": true
+    },
+    {
+     "text": "knows",
+     "from": 614,
+     "to": 625
+    },
+    {
+     "text": "who",
+     "from": 625,
+     "to": 634
+    },
+    {
+     "text": "they",
+     "from": 634,
+     "to": 639
+    }
+   ]
+  },
+  {
+   "from": 639,
+   "to": 652,
+   "words": [
+    {
+     "text": "are.\"",
+     "from": 639,
+     "to": 652
+    }
+   ]
+  },
+  {
+   "from": 652,
+   "to": 693,
+   "words": [
+    {
+     "text": "After",
+     "from": 652,
+     "to": 663
+    },
+    {
+     "text": "sixty",
+     "from": 663,
+     "to": 677,
+     "em": true
+    },
+    {
+     "text": "years,",
+     "from": 677,
+     "to": 693
+    }
+   ]
+  },
+  {
+   "from": 693,
+   "to": 731,
+   "words": [
+    {
+     "text": "you",
+     "from": 693,
+     "to": 699
+    },
+    {
+     "text": "finally",
+     "from": 699,
+     "to": 715
+    },
+    {
+     "text": "open",
+     "from": 715,
+     "to": 725
+    },
+    {
+     "text": "your",
+     "from": 725,
+     "to": 731,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 731,
+   "to": 746,
+   "words": [
+    {
+     "text": "eyes.",
+     "from": 731,
+     "to": 746,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 746,
+   "to": 770,
+   "words": [
+    {
+     "text": "You",
+     "from": 746,
+     "to": 753
+    },
+    {
+     "text": "sit",
+     "from": 753,
+     "to": 761,
+     "em": true
+    },
+    {
+     "text": "up.",
+     "from": 761,
+     "to": 770
+    }
+   ]
+  },
+  {
+   "from": 770,
+   "to": 808,
+   "words": [
+    {
+     "text": "You",
+     "from": 770,
+     "to": 777
+    },
+    {
+     "text": "say",
+     "from": 777,
+     "to": 784
+    },
+    {
+     "text": "sorry.",
+     "from": 784,
+     "to": 808,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 808,
+   "to": 844,
+   "words": [
+    {
+     "text": "But",
+     "from": 808,
+     "to": 808
+    },
+    {
+     "text": "he",
+     "from": 808,
+     "to": 819
+    },
+    {
+     "text": "doesn't",
+     "from": 819,
+     "to": 829
+    },
+    {
+     "text": "answer.",
+     "from": 829,
+     "to": 844,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 844,
+   "to": 875,
+   "words": [
+    {
+     "text": "Because",
+     "from": 844,
+     "to": 860
+    },
+    {
+     "text": "now",
+     "from": 860,
+     "to": 866
+    },
+    {
+     "text": "HE'S",
+     "from": 866,
+     "to": 875,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 875,
+   "to": 889,
+   "words": [
+    {
+     "text": "asleep...",
+     "from": 875,
+     "to": 889,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 889,
+   "to": 922,
+   "words": [
+    {
+     "text": "on",
+     "from": 889,
+     "to": 893
+    },
+    {
+     "text": "YOUR",
+     "from": 893,
+     "to": 907,
+     "em": true
+    },
+    {
+     "text": "shoulder.",
+     "from": 907,
+     "to": 922
+    }
+   ]
+  },
+  {
+   "from": 922,
+   "to": 952,
+   "words": [
+    {
+     "text": "And",
+     "from": 922,
+     "to": 927
+    },
+    {
+     "text": "the",
+     "from": 927,
+     "to": 932
+    },
+    {
+     "text": "whole",
+     "from": 932,
+     "to": 941,
+     "em": true
+    },
+    {
+     "text": "museum",
+     "from": 941,
+     "to": 952
+    }
+   ]
+  },
+  {
+   "from": 952,
+   "to": 977,
+   "words": [
+    {
+     "text": "is",
+     "from": 952,
+     "to": 956
+    },
+    {
+     "text": "watching.",
+     "from": 956,
+     "to": 977,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 977,
+   "to": 995,
+   "words": [
+    {
+     "text": "So...",
+     "from": 977,
+     "to": 995
+    }
+   ]
+  }
+ ]
+}

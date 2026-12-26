@@ -1,0 +1,1030 @@
+{
+ "fps": 30,
+ "shots": [
+  {
+   "id": "P01-hombro",
+   "zone": "bus",
+   "mood": "train",
+   "from": 0,
+   "to": 63,
+   "cut": "hard",
+   "reveals": "despiertas en un hombro ajeno",
+   "action": "se te abren los ojos de golpe",
+   "camera": {
+    "from": {
+     "pos": [
+      0,
+      1.3,
+      2.9
+     ],
+     "look": [
+      0,
+      1.05,
+      0
+     ]
+    },
+    "pos": [
+     0,
+     1.28,
+     2.65
+    ],
+    "look": [
+     0,
+     1.05,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "despiertas en un hombro ajeno",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P02-miran",
+   "zone": "bus",
+   "mood": "train",
+   "from": 63,
+   "to": 118,
+   "cut": "hard",
+   "reveals": "todo el autobús mira",
+   "action": "asoman todas las cabezas",
+   "camera": {
+    "from": {
+     "pos": [
+      0,
+      1.4,
+      3.6
+     ],
+     "look": [
+      0,
+      1.1,
+      0
+     ]
+    },
+    "pos": [
+     0,
+     1.35,
+     3.2
+    ],
+    "look": [
+     0,
+     1.1,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "todo el autobús mira",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P03-siente",
+   "zone": "bus",
+   "mood": "train",
+   "from": 118,
+   "to": 133,
+   "cut": "hard",
+   "reveals": "el consejo sensato",
+   "action": "te enderezas",
+   "camera": {
+    "from": {
+     "pos": [
+      0,
+      1.3,
+      2.8
+     ],
+     "look": [
+      0,
+      1.05,
+      0
+     ]
+    },
+    "pos": [
+     0,
+     1.28,
+     2.6
+    ],
+    "look": [
+     0,
+     1.05,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "el consejo sensato",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P04-perdon",
+   "zone": "bus",
+   "mood": "train",
+   "from": 133,
+   "to": 173,
+   "cut": "hard",
+   "reveals": "pides perdón",
+   "action": "os reís y salta el visto",
+   "camera": {
+    "from": {
+     "pos": [
+      0,
+      1.35,
+      3
+     ],
+     "look": [
+      0,
+      1.12,
+      0
+     ]
+    },
+    "pos": [
+     0,
+     1.32,
+     2.8
+    ],
+    "look": [
+     0,
+     1.12,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "pides perdón",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P05-no",
+   "zone": "bus",
+   "mood": "train",
+   "from": 173,
+   "to": 218,
+   "cut": "hard",
+   "reveals": "la burrada",
+   "action": "Bug te baja los párpados",
+   "camera": {
+    "from": {
+     "pos": [
+      0,
+      1.3,
+      2.5
+     ],
+     "look": [
+      0,
+      1.12,
+      0
+     ]
+    },
+    "pos": [
+     0,
+     1.27,
+     2.2
+    ],
+    "look": [
+     0,
+     1.12,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "la burrada",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P06-finges",
+   "zone": "bus",
+   "mood": "train",
+   "from": 218,
+   "to": 260,
+   "cut": "hard",
+   "reveals": "te haces el dormido",
+   "action": "roncas de mentira con un ojo abierto",
+   "camera": {
+    "from": {
+     "pos": [
+      0,
+      1.3,
+      2.5
+     ],
+     "look": [
+      0,
+      1.05,
+      0
+     ]
+    },
+    "pos": [
+     0,
+     1.26,
+     2.1
+    ],
+    "look": [
+     0,
+     1.05,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "te haces el dormido",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P07-educado",
+   "zone": "bus",
+   "mood": "train",
+   "from": 260,
+   "to": 316,
+   "cut": "hard",
+   "reveals": "no se mueve",
+   "action": "tieso y sudando",
+   "camera": {
+    "from": {
+     "pos": [
+      0.12,
+      1.3,
+      2.4
+     ],
+     "look": [
+      0.12,
+      1.1,
+      0
+     ]
+    },
+    "pos": [
+     0.12,
+     1.26,
+     1.95
+    ],
+    "look": [
+     0.12,
+     1.1,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "no se mueve",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P08-parada",
+   "zone": "calle",
+   "mood": "day",
+   "from": 316,
+   "to": 349,
+   "cut": "hard",
+   "reveals": "pierde su parada",
+   "action": "la parada pasa de largo por la ventana",
+   "camera": {
+    "from": {
+     "pos": [
+      60,
+      1.35,
+      4
+     ],
+     "look": [
+      60,
+      1.05,
+      0
+     ]
+    },
+    "pos": [
+     60,
+     1.32,
+     3.8
+    ],
+    "look": [
+     60,
+     1.05,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "pierde su parada",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P09-trabajo",
+   "zone": "bus",
+   "mood": "train",
+   "from": 349,
+   "to": 379,
+   "cut": "hard",
+   "reveals": "pierde el trabajo",
+   "action": "el móvil dice YOU'RE FIRED",
+   "camera": {
+    "from": {
+     "pos": [
+      0,
+      1.3,
+      2.7
+     ],
+     "look": [
+      0,
+      1.08,
+      0
+     ]
+    },
+    "pos": [
+     0,
+     1.27,
+     2.4
+    ],
+    "look": [
+     0,
+     1.08,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "pierde el trabajo",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P10-navidad",
+   "zone": "bus",
+   "mood": "train",
+   "from": 379,
+   "to": 410,
+   "cut": "hard",
+   "reveals": "llega Navidad",
+   "action": "gorros, luces y nieve",
+   "camera": {
+    "from": {
+     "pos": [
+      0,
+      1.35,
+      3
+     ],
+     "look": [
+      0,
+      1.1,
+      0
+     ]
+    },
+    "pos": [
+     0,
+     1.32,
+     2.7
+    ],
+    "look": [
+     0,
+     1.1,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "llega Navidad",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P11-chofer",
+   "zone": "bus",
+   "mood": "train",
+   "from": 410,
+   "to": 443,
+   "cut": "hard",
+   "reveals": "se jubila el conductor",
+   "action": "el conductor se va con globo y confeti",
+   "camera": {
+    "from": {
+     "pos": [
+      0,
+      1.4,
+      3.5
+     ],
+     "look": [
+      0,
+      1.1,
+      0
+     ]
+    },
+    "pos": [
+     0,
+     1.36,
+     3.2
+    ],
+    "look": [
+     0,
+     1.1,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "se jubila el conductor",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P12-museo",
+   "zone": "museo",
+   "mood": "day",
+   "from": 443,
+   "to": 485,
+   "cut": "hard",
+   "reveals": "el autobús va a un museo",
+   "action": "la grúa baja el autobús ante el museo",
+   "camera": {
+    "from": {
+     "pos": [
+      180,
+      1.5,
+      5.6
+     ],
+     "look": [
+      180,
+      1.4,
+      0
+     ]
+    },
+    "pos": [
+     180,
+     1.45,
+     5.2
+    ],
+    "look": [
+     180,
+     1.3,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "el autobús va a un museo",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P13-dentro",
+   "zone": "vitrina",
+   "mood": "home",
+   "from": 485,
+   "to": 519,
+   "cut": "hard",
+   "reveals": "con vosotros dentro",
+   "action": "la vitrina con cuerda y placa",
+   "camera": {
+    "from": {
+     "pos": [
+      240,
+      1.4,
+      4
+     ],
+     "look": [
+      240,
+      1.1,
+      0
+     ]
+    },
+    "pos": [
+     240,
+     1.36,
+     3.6
+    ],
+    "look": [
+     240,
+     1.1,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "con vosotros dentro",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P14-entradas",
+   "zone": "vitrina",
+   "mood": "home",
+   "from": 519,
+   "to": 572,
+   "cut": "hard",
+   "reveals": "cobran entrada",
+   "action": "taquilla y cola",
+   "camera": {
+    "from": {
+     "pos": [
+      240,
+      1.4,
+      3.7
+     ],
+     "look": [
+      240,
+      1.1,
+      0
+     ]
+    },
+    "pos": [
+     240,
+     1.36,
+     3.4
+    ],
+    "look": [
+     240,
+     1.1,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "cobran entrada",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P15-guia",
+   "zone": "vitrina",
+   "mood": "home",
+   "from": 572,
+   "to": 602,
+   "cut": "hard",
+   "reveals": "habla la guía",
+   "action": "la guía se gira al público",
+   "camera": {
+    "from": {
+     "pos": [
+      240,
+      1.35,
+      3.3
+     ],
+     "look": [
+      240,
+      1.05,
+      0
+     ]
+    },
+    "pos": [
+     240,
+     1.32,
+     3
+    ],
+    "look": [
+     240,
+     1.05,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "habla la guía",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P16-nadie",
+   "zone": "vitrina",
+   "mood": "home",
+   "from": 602,
+   "to": 652,
+   "cut": "hard",
+   "reveals": "nadie sabe quiénes sois",
+   "action": "la guía señala la placa con interrogaciones",
+   "camera": {
+    "from": {
+     "pos": [
+      240,
+      1.35,
+      3.3
+     ],
+     "look": [
+      240,
+      1.05,
+      0
+     ]
+    },
+    "pos": [
+     240,
+     1.32,
+     3
+    ],
+    "look": [
+     240,
+     1.05,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "nadie sabe quiénes sois",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P17-sesenta",
+   "zone": "vitrina",
+   "mood": "home",
+   "from": 652,
+   "to": 693,
+   "cut": "hard",
+   "reveals": "60 años",
+   "action": "telarañas y barbas blancas",
+   "camera": {
+    "from": {
+     "pos": [
+      240,
+      1.35,
+      3.2
+     ],
+     "look": [
+      240,
+      1.15,
+      0
+     ]
+    },
+    "pos": [
+     240,
+     1.3,
+     2.4
+    ],
+    "look": [
+     240,
+     1.08,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "60 años",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P18-ojos",
+   "zone": "vitrina",
+   "mood": "home",
+   "from": 693,
+   "to": 746,
+   "cut": "hard",
+   "reveals": "abres los ojos",
+   "action": "los ojos se abren poco a poco",
+   "camera": {
+    "from": {
+     "pos": [
+      239.9,
+      1.3,
+      2.4
+     ],
+     "look": [
+      239.9,
+      1.05,
+      0
+     ]
+    },
+    "pos": [
+     239.9,
+     1.25,
+     2
+    ],
+    "look": [
+     239.9,
+     1.05,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "abres los ojos",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P19-sientas",
+   "zone": "vitrina",
+   "mood": "home",
+   "from": 746,
+   "to": 770,
+   "cut": "hard",
+   "reveals": "te enderezas",
+   "action": "cruje todo y salta polvo",
+   "camera": {
+    "from": {
+     "pos": [
+      240,
+      1.3,
+      2.7
+     ],
+     "look": [
+      240,
+      1.05,
+      0
+     ]
+    },
+    "pos": [
+     240,
+     1.28,
+     2.5
+    ],
+    "look": [
+     240,
+     1.05,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "te enderezas",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P20-dices",
+   "zone": "vitrina",
+   "mood": "home",
+   "from": 770,
+   "to": 808,
+   "cut": "hard",
+   "reveals": "pides perdón",
+   "action": "le hablas",
+   "camera": {
+    "from": {
+     "pos": [
+      240,
+      1.3,
+      2.7
+     ],
+     "look": [
+      240,
+      1.08,
+      0
+     ]
+    },
+    "pos": [
+     240,
+     1.27,
+     2.4
+    ],
+    "look": [
+     240,
+     1.08,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "pides perdón",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P21-nocontesta",
+   "zone": "vitrina",
+   "mood": "home",
+   "from": 808,
+   "to": 844,
+   "cut": "hard",
+   "reveals": "no contesta",
+   "action": "le miras de cerca",
+   "camera": {
+    "from": {
+     "pos": [
+      240,
+      1.3,
+      2.5
+     ],
+     "look": [
+      240,
+      1.1,
+      0
+     ]
+    },
+    "pos": [
+     240,
+     1.26,
+     2.1
+    ],
+    "look": [
+     240,
+     1.1,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "no contesta",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P22-dormido",
+   "zone": "vitrina",
+   "mood": "home",
+   "from": 844,
+   "to": 889,
+   "cut": "hard",
+   "reveals": "ahora duerme él",
+   "action": "cabecea y ronca",
+   "camera": {
+    "from": {
+     "pos": [
+      240.1,
+      1.3,
+      2.6
+     ],
+     "look": [
+      240.1,
+      1.05,
+      0
+     ]
+    },
+    "pos": [
+     240.1,
+     1.26,
+     2.2
+    ],
+    "look": [
+     240.1,
+     1.05,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "ahora duerme él",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P23-tuhombro",
+   "zone": "vitrina",
+   "mood": "home",
+   "from": 889,
+   "to": 922,
+   "cut": "hard",
+   "reveals": "en tu hombro",
+   "action": "su cabeza cae en tu hombro",
+   "camera": {
+    "from": {
+     "pos": [
+      240,
+      1.3,
+      2.5
+     ],
+     "look": [
+      240,
+      1.05,
+      0
+     ]
+    },
+    "pos": [
+     240,
+     1.28,
+     2.3
+    ],
+    "look": [
+     240,
+     1.05,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "en tu hombro",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P24-museomira",
+   "zone": "vitrina",
+   "mood": "home",
+   "from": 922,
+   "to": 977,
+   "cut": "hard",
+   "reveals": "todo el museo mira",
+   "action": "asoma todo el público",
+   "camera": {
+    "from": {
+     "pos": [
+      240,
+      1.35,
+      3
+     ],
+     "look": [
+      240,
+      1.1,
+      0
+     ]
+    },
+    "pos": [
+     240,
+     1.4,
+     3.9
+    ],
+    "look": [
+     240,
+     1.1,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "todo el museo mira",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  },
+  {
+   "id": "P25-bucle",
+   "zone": "bus",
+   "mood": "train",
+   "from": 977,
+   "to": 995,
+   "cut": "hard",
+   "reveals": "y vuelta a empezar",
+   "action": "otra vez en el autobús",
+   "camera": {
+    "from": {
+     "pos": [
+      0,
+      1.3,
+      2.9
+     ],
+     "look": [
+      0,
+      1.05,
+      0
+     ]
+    },
+    "pos": [
+     0,
+     1.3,
+     2.9
+    ],
+    "look": [
+     0,
+     1.05,
+     0
+    ],
+    "ease": "out"
+   },
+   "focus": {
+    "what": "y vuelta a empezar",
+    "x": 0.5,
+    "y": 0.48
+   },
+   "stepFps": 30
+  }
+ ]
+}

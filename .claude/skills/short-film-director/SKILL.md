@@ -24,6 +24,13 @@ Las cuatro reglas de la casa (las mismas que en `scriptforge`):
 La entrada es `videos/<nombre>/GUION.md`, que escribe la skill `scriptforge` cuando la persona aprueba el guion (si te llaman con `args: videos/<nombre>`, léelo de ahí).
 
 - Si no existe o su cabecera no dice `estado: aprobado`, para y pide el guion aprobado a `scriptforge`. No dirijas un guion sin aprobar.
+- Si la cabecera dice `formato: consejos absurdos`, dirígelo sin preguntar con el kit común `videos/_consejos/`; el ejemplo que se copia es `videos/bus-shoulder/`:
+  - **Voz**: guarda el audio en `vo/original.mp3`. Procésalo quitando las pausas largas y con `asetrate` ×1,04 y `atempo` 1,08 a `vo/voz.mp3` (acelera menos que en otros formatos, porque habla un experto serio). Pásalo a 16 kHz mono y saca `vo/whisper.json` con whisper.cpp: `whisper-cli -m ggml-base.en.bin -f voz16k.wav -l en -ml 1 -sow -oj -of whisper`.
+  - **Tiempos**: en `director/build-timing.mjs`, un plano por trozo de frase (unos 25); los textos juntos tienen que coincidir con `VOZ.txt`. Si whisper falla en una palabra, se clava a mano en `FIX`. `DUR0` es la duración del vídeo. Las cámaras van en `director/cams.mjs`.
+  - **Orden**: `build-timing.mjs` → `make-music.mjs` → `build-timing.mjs` otra vez, para que entre la música.
+  - **Escena**: `scene.js` usa `makeKit` de `_consejos/kit.js`, con una función por plano. El último plano repite el encuadre del fotograma 0.
+  - **Revisión**: la de la sección 6b, sin saltarse ningún plano. Miniatura con `_consejos/thumb.js` y ficha con `youtube-ficha`.
+- Si la cabecera dice `modo: japon`, es la serie actual del canal: dirígelo sin preguntar con la versión anterior de esta skill (`git show fc642c8:.claude/skills/short-film-director/SKILL.md`) y estos cambios: 45–50 s y tope de 145 palabras; `rareza` y `bucle` hacen de `gancho` y bucle; la rareza se ve entera antes del segundo 3; Bug sale en todos los tramos pero la voz no lo nombra; una cifra real grande en pantalla en la sección 5, subiendo o cayendo de golpe. De esta versión se mantienen las herramientas de revisión (`contacts.mjs`, `review.mjs`) y revisar un fotograma de cada plano antes del render completo.
 - Si la cabecera dice `modo: costumbres` o no tiene `modo: historia`, es el formato anterior: díselo a la persona y, si quiere seguir, dirígelo con la versión anterior de esta skill (`git show fc642c8:.claude/skills/short-film-director/SKILL.md`).
 - **La narración es exactamente** el texto de las líneas `[NARRACIÓN]`, en orden, sin lo que va entre paréntesis (notas de tono y `(SFX: …)`). No la reescribas: si hay que cambiar una frase, propónlo y espera al sí.
 - Las líneas `[VISUAL]` son sugerencias, no órdenes: tú decides los planos.
@@ -293,7 +300,8 @@ Enseña las imágenes y el animatic y **para hasta tener el visto bueno**. Las n
 > **Regla de la persona (obligatoria): cada render completo que termina se le envía en el acto.**
 > Nunca relances un render completo por tu cuenta para corregir algo que has visto tú: ella decide si está bien, no tú.
 > Termina el render, envía el vídeo (SendUserFile), apunta en el mismo mensaje los fallos que hayas visto y espera su respuesta.
-> Un render de 2 min tarda unas 2 veces más que los de antes: repetirlos sin enseñarlos le gasta tokens y tiempo. Si un render falla a medias (error técnico), díselo antes de relanzarlo.
+> Repetir renders sin enseñarlos le gasta tokens y tiempo. Si un render falla a medias (error técnico), díselo antes de relanzarlo.
+> Los renders largos van en segundo plano (`run_in_background`) y no se consultan mientras tanto: el aviso llega solo al terminar. `render.js` escribe una línea cada 10 %.
 
 Con el visto bueno, escribe `videos/<nombre>/scene.js` usando las skills `threejs-*`:
 
@@ -304,6 +312,18 @@ Con el visto bueno, escribe `videos/<nombre>/scene.js` usando las skills `threej
 - **El motor es dueño del renderer**: 1080×1920, pixelRatio 1, sin bucle de animación ni ResizeObserver. Ignora esas partes de `threejs-scene`.
 - **Todo el aspecto sale del estilo**: `build({ THREE, scene, camera, style })` recibe el kit de `clay`. Materiales, contornos, fondo, luces, suelo, gente del pueblo, las manos de Milo y apariciones se crean con él (`style.mesh`, `style.backdrop()`, `style.lights()`, `style.ground()`, `style.person()`, `style.hands()`, `style.appear()`) y con los extras que documenta su `STYLE.md`. No crees `MeshStandardMaterial` ni `MeshPhysicalMaterial` a mano: `render.js` avisa si lo haces. Contrato y ejemplos: [engine/styles/README.md](../../../engine/styles/README.md) y `videos/style-demo/scene.js`.
 - **Milo y Bug salen de sus módulos**, nunca se modelan por vídeo: Bug de `engine/mascot.js` y Milo de `engine/hero.js` (skill `mascota`). Nunca improvises a Milo con `style.person()`: tiene que ser idéntico en todos los vídeos.
+- **Piezas probadas antes que piezas nuevas** (`engine/props.js`): ya pasaron la revisión de contactos en un vídeo terminado. Lo que se arregla ahí queda arreglado en todos los vídeos.
+  - Atrezzo: `bowl` (cuenco con sopa) y `plantPot` (maceta con tierra).
+  - Colocar a Bug sobre Milo: `bugOnMilo(milo, bug, 'shoulder' | 'back')`. 'back' es para cuando Milo está tumbado.
+  - Apoyar en el suelo: `standOn` y `groundY` dejan algo apoyado justo en la superficie de debajo.
+  - Jinetes: `riderHipsY`.
+
+  Cuando una pieza nueva de un vídeo sale bien en el render final, muévela a `engine/props.js` con sus reglas en el comentario.
+- **Acciones que salen limpias**: caminar, mirar, señalar, cosas que caen o suben, personajes separados al menos 0,6 m. Los contactos difíciles van con pieza probada o con revisión de cerca en su plano:
+  - montar a caballo;
+  - sujetar o meter algo dentro de otra cosa;
+  - Bug junto a la cara;
+  - multitudes apretadas.
 - **Decorados de `engine/sets/`**: se importan y se adaptan en `build`, no se copian. Hay tres mundos base, a escala de Milo (1,35 m), cada uno con sitios y cámaras con nombre:
   - `coastTown` (`coast.js`): plaza con campanario, casas, playa con barcas, muelle y mar con olas. Sitios `plaza`, `beach`, `pierEnd`, `towerDoor`, `home`; cámaras `wide`, `plaza`, `shore`, `pier`. `set.update(t, { sea: { amp, rise } })` mueve el mar (`rise` lo sube entero: inundaciones, mareas). La campana es `set.parts.tower.userData.bell` (gírala en z).
   - `forest` (`forest.js`): claro con cabaña y árbol enorme, camino, arroyo con puente, setas. Sitios `clearing`, `cabinDoor`, `bigTree`, `bridge`, `path`; cámaras `wide`, `clearing`, `path`, `bridge`.
@@ -315,7 +335,87 @@ Con el visto bueno, escribe `videos/<nombre>/scene.js` usando las skills `threej
   ```
   Las piezas sueltas (`house`, `tree`, `pine`, `rock`, `boat`, `car`, `lamp`, `fence`, `water`…) están en `engine/sets/parts.js` para añadir lo que pida el guion. Muestrario: `node render.js videos/set-coast --at 0.5,1.5,2.5,3.5` (igual `set-forest`, `set-city`).
 - **No copies la estética de canales concretos**: ni Roblox ni personajes de otros. El contenido se inventa.
-- **Comprueba antes del render completo**: imágenes sueltas con `--at` en cada tiempo. Después, el render completo: la comprobación de determinismo tiene que pasar.
+- **Antes del render completo, la revisión exhaustiva de la sección 6b. Es obligatoria y no se salta.** Unas pocas imágenes con `--at` no bastan. Después, el render completo: la comprobación de determinismo tiene que pasar.
+
+## 6b. Revisión exhaustiva, plano a plano (obligatoria, antes de enseñar nada)
+
+> **Regla de la persona:** el vídeo tiene que salir bien a la primera. Esta revisión la haces tú, sin que te la pidan, antes del primer render completo.
+> Cada render malo le gasta créditos y tiempo, y los fallos de contacto le parecen "ultra chapuceros".
+> Si un fallo de esta lista llega al vídeo que se le envía, la revisión no se hizo bien.
+
+**0. Primero, el detector de choques** (mide la geometría; no depende de que algo se vea en una casilla pequeña):
+```bash
+node .claude/skills/short-film-director/contacts.mjs videos/<nombre> --zoom   # 3 momentos por plano + primeros planos de Milo y Bug
+```
+- Escribe `out/<nombre>/contacts/informe.txt` y avisa de:
+  - Bug dentro de la cabeza de Milo, tapado por algo o demasiado pequeño;
+  - personajes que se atraviesan;
+  - pies que flotan o se hunden (solo los que se ven);
+  - superficies planas a la misma altura que parpadean.
+- Cada aviso trae su recorte (`aviso-N.png`): míralos todos. Si es un fallo, va a `REVISION.md`.
+- Con `--zoom` saca también `zoom-N.png`: un primer plano de Milo y Bug en cada plano, a 360 px. Ahí se ve lo que en la hoja de 270 px no se ve: Bug metido en la cara, una sopa rara, una maceta.
+- Para que lo reconozca, en `scene.js` marca con `userData.entity` todo lo que se mueve o se apoya (`'horse'`, `'wolf'`, `'eagle'`), `userData.air = true` lo que vuela y `userData.touch = ['horse']` el contacto que es a propósito. Milo, Bug y la gente de `style.person()` ya vienen marcados.
+- Es un triaje: lo que no marca puede seguir fallando (manos, caras, lo que dice la voz). Por eso siguen los pasos 1 y 2.
+
+**1. Saca un fotograma de cada plano**, sin excepción, desde `scene.js` y sin render completo:
+```bash
+node .claude/skills/short-film-director/review.mjs videos/<nombre>                   # mitad de cada plano
+node .claude/skills/short-film-director/review.mjs videos/<nombre> --at 0.1,0.5,0.9   # planos con acción: principio, mitad y final
+```
+- Escribe `out/<nombre>/review/hoja-N.png` (18 planos por hoja) e `indice.txt` (qué plano es cada casilla).
+- Lee **todas** las hojas con Read y **apunta los fallos plano a plano** en `director/REVISION.md`: `P41 · Milo de pie sobre la cama · arreglo: sentado, piernas bajo la manta`.
+- No se arregla nada sin haberlo apuntado antes.
+
+**2. Arregla y comprueba solo esos planos:**
+```bash
+node .claude/skills/short-film-director/review.mjs videos/<nombre> --only P41,P42,P44
+```
+Repite hasta que **ninguna casilla** tenga un fallo de la lista y `contacts.mjs --only …` no dé avisos nuevos. En `REVISION.md`, marca cada fallo como arreglado con el plano que lo comprueba.
+
+**2b. Vista previa para la persona (unos 2 minutos):**
+```bash
+node render.js videos/<nombre> --preview        # vídeo entero a 540×960 y 15 fps → out/<nombre>-preview.mp4
+```
+- Envíasela (SendUserFile) antes del render final y pídele notas por segundo ("0:31 la sopa…").
+- Con sus notas, arregla y vuelve al paso 0 con `--only`. El render final no se lanza hasta que dé el visto bueno a la vista previa.
+- La vista previa no se sube nunca: es solo para revisar.
+
+**3. Solo entonces, el render completo** (unos 6–8 min con 6 ventanas en paralelo; los píxeles son idénticos a los de una sola ventana). Cuando acabe, vuelve a pasar la revisión sobre el vídeo (`--video`), porque el paso a 12 fps y el tilt-shift cambian cosas. Envía el vídeo con una línea por cada fallo que quede, aunque sea pequeño.
+
+### Lista de fallos (mira cada casilla contra todos)
+
+**Contactos: lo que más se nota**
+- Personajes con **los pies despegados** del suelo o hundidos en él. Ojo con las poses que doblan las rodillas (`ll`/`rl`): levantan los pies.
+- Personajes o casas que **atraviesan** algo: una ladera, una pared, una mesa, otra persona, el cuerpo del gigante. Dos personas a menos de 0,6 m se atraviesan.
+- **Gente dentro de una casa.** Antes de colocar a alguien, comprueba la huella de las casas del decorado (posición ± ancho/2 de `coastTown`, `city`…).
+- Objetos **pegados a una superficie curva** (ojo, oreja, cueva, puerta en una colina). Tienen que sobresalir lo suficiente para leerse enteros, nunca medio hundidos. Sobre una ladera empinada nada se apoya: o va en el suelo al pie o se entierra la base.
+- **Casas o atrezzo flotando** en laderas: ponlos en suelo plano.
+- **Manos que empujan o agarran:** tocan la superficie, no entran en ella.
+- **"Sentado":** cadera en el asiento o en el suelo (`crouch` ≈ `LL`, piernas hacia delante). Si se ve de pie, no vale. En la cama, piernas bajo la manta.
+- Personajes que viajan en el aire (saltos, Bug saltando) solo durante el salto, nunca quietos flotando.
+
+**Lo que dice la voz se ve**
+- Si la voz nombra un sitio o un material ("grass", "sand", "snow", "the square"), **el suelo de ese plano es eso**.
+- Revisa el suelo **entre** decorados: entre el pueblo y lo que se añade queda a menudo el suelo del mar o el vacío. Pinta el terreno que falta, con hierba, piedras o lo que toque.
+- Lo que presenta la voz ("This is Bug", "the fingers", "the eye") está **en cuadro y legible** en ese plano. Si la cámara mira a otro sitio, se coloca el sujeto en el punto al que mira la cámara.
+
+**Personajes**
+- **Milo** con el pelo en su sitio: ningún mechón suelto en la cara o las sienes. Su sudadera se ve **amarilla** en todos los ambientes, también de noche. Si sale naranja o roja, algo comparte su material (siguiente punto).
+- **Trampa del estilo `clay`:** convierte los materiales y **reutiliza uno por color**. Cualquier objeto que cambie de color en escena (un iris que enrojece, una luz que se apaga) necesita un color inicial propio, que no use ningún otro objeto, sobre todo el amarillo de Milo (`#f2c14e`). Si no, tiñe todo lo que comparte ese color.
+- **Bug** visible en cada plano donde la voz o el storyboard lo ponen, con su cara legible.
+- Nadie de espaldas **tapando el primer plano** de un diálogo: el que escucha va de lado o al fondo.
+- Caras cortadas por el borde o cabezas pegadas unas a otras: abre el plano o separa a la gente.
+
+**Decorado y encuadre**
+- Farolas, postes, esquinas o torres **entre la cámara y el sujeto**: mueve la cámara, no el sujeto.
+- Casas del decorado base que tapan lo importante: escóndelas (`visible = false`) o mueve la cámara.
+- Objetos de relleno que parecen otra cosa: bolas que deberían ser polvo, manos de `style.hands()` que salen como una bola blanca. Si no se leen, fuera.
+- Cielo o fondo con huecos, bandas negras o bordes duros.
+- La escala se entiende: un "gigante" se ve enorme junto a algo de tamaño conocido.
+
+**De un plano a otro**
+- El mismo personaje lleva la misma ropa y los mismos accesorios (la cinta en la boca, la lana en la puerta) mientras la historia no los cambie.
+- Lo que ya pasó sigue pasado: grietas abiertas, lana caída, dedos fuera.
 
 ## Formatos (los dos usan el mismo reloj: frame / fps, fps = 30)
 
@@ -354,5 +454,9 @@ Para el final cerrado: `"fadeOut": 0.5`, `voice.lead` 0.3 y `voice.tail` 0.6. El
 2. `director/STORYBOARD.md` → `shots.json` + `captions.json` + `script.json` (con `"style": "clay"`)
 3. Música: `director/make-music.mjs` pegada a los cortes, o `node music.js videos/<nombre>` si no hace falta (sección 4b)
 4. Animatic: imágenes con `--at` y `out/<nombre>.mp4` → visto bueno
-5. Solo entonces `scene.js` con las skills `threejs-*`, y el render final
+5. Solo entonces `scene.js` con las skills `threejs-*` y la revisión exhaustiva (6b) hasta que no quede ningún fallo:
+   - el detector de choques y los primeros planos;
+   - las hojas plano a plano;
+   - la **vista previa enviada a la persona**: no se salta ni cuando pide ir directa a la generación;
+   - el render final.
 6. **Con el vídeo final, siempre, la ficha de YouTube**: llama a la skill `youtube-ficha` con `args: videos/<nombre>` y entrega las dos cosas en el mismo mensaje

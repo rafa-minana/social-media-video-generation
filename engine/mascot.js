@@ -130,6 +130,7 @@ export function makeBug({ style: S, color = BUG_COLORS.body } = {}) {
     },
   };
   root.bug.update(0);
+  root.userData.entity = 'bug';   // for the contact checker
   return root;
 }
 // altura de un salto de pulga para k en 0..1 (parábola) con su "hop" para update(): hopArc(k) -> metros por unidad de tamaño

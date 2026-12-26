@@ -7,6 +7,8 @@ description: Generadora creativa de ideas de shorts sobre costumbres raras de la
 
 Cadena: **esta skill da la idea** → `scriptforge` (modo costumbres) escribe el guion → `short-film-director` lo dirige → `youtube-ficha`.
 
+**Serie actual (2026-12-23): 10 Shorts de costumbres de hoy en Japón.** Los temas ya están elegidos y comprobados en [ideas.md](ideas.md), tanda 6. Mientras dure, no se propone otro país ni otra época salvo que la persona lo pida, y el guion lo escribe `scriptforge` en **Modo Japón** (45–50 s, título `Why Japanese…`, la voz no nombra a Bug): eso manda sobre los patrones de título, gancho y duración de abajo.
+
 Esta skill **no escribe guiones**. Se habla con la persona en castellano; títulos y ganchos van en inglés.
 
 ## El espectador

@@ -5,6 +5,10 @@ description: Los dos personajes fijos del canal - Milo, el niño de ~11 años qu
 
 # mascota: Milo y Bug
 
+**En los consejos absurdos** (`formato: consejos absurdos`) Milo no sale. Bug es el mal consejero: pequeño, en casi todos los planos, metiendo la pata, y la voz no lo nombra.
+
+**En Modo Japón** (`modo: japon`, la serie actual) Milo no narra ni protagoniza. Bug sale en todos los tramos con su diseño de siempre, pequeño, liándola con el objeto del vídeo, y la voz no lo nombra. Lo de abajo sobre dónde sale cada uno vale para What If Stories.
+
 Los dos personajes son la firma del canal: el espectador vuelve por ellos. **Milo** protagoniza y narra; **Bug** le acompaña. En cada vídeo cambia el mundo, nunca ellos.
 
 ## Milo, el protagonista
@@ -16,7 +20,7 @@ Un niño de ~11 años que vive en un mundo distinto en cada vídeo y lo cuenta e
 ### Diseño (no lo cambies sin que la persona lo pida)
 
 - **Plastilina** (`clay`), proporciones de niño de dibujo: cabeza grande (~1/4 de la altura), cuerpo corto, piernas finas.
-- **Sudadera amarilla con capucha** (`#f2c14e`), siempre con la capucha bajada: es donde vive Bug. Pantalón azul vaquero, **zapatillas rojas**.
+- **Sudadera amarilla con capucha** (`#f2c14e`), con la capucha bajada por defecto: es donde vive Bug. Si la historia pide capucha subida (esconderse, frío, lluvia), usa **solo** `milo.milo.setHood(k)` (0 bajada, 1 subida; entre medias sube desde la nuca): enmarca la cara con un borde grueso, quita la bolsa de la espalda y el remolino, y Bug sigue en el hombro. Nunca hagas otra capucha a mano: un casquete esférico por encima de la cabeza queda como un casco y deja el bulto de la capucha bajada en la espalda (glow-mood, primera versión). Pantalón azul vaquero, **zapatillas rojas**.
 - **Pelo castaño despeinado** con un remolino de punta en la coronilla; piel cálida; ojos grandes con brillo y cejas que hacen las caras, como Bug.
 - El mundo puede añadirle **un accesorio de ese mundo** (las botas de hierro, una cuerda en la cintura) encima de su ropa, nunca en lugar de ella. El accesorio suele ser la columna del vídeo.
 - Altura en escena: ~1,35 m. La cámara de Milo (primera persona) va a ~1,3 m.
@@ -31,6 +35,7 @@ const milo = makeMilo({ style: S }); scene.add(milo);      // ~1,35 m, origen en
 // cada fotograma, puro en t (todas las cantidades van de 0 a 1):
 milo.milo.update(t, { face: 'determined', look: [x, y], talk, walk, run, climb, point, wave, armsUp, crouch, lean, seed: 0 });
 milo.milo.hood.add(bug);                                   // Bug sobre el hombro derecho, junto a la capucha
+milo.milo.setHood(1);                                      // capucha subida (pieza probada en glow-mood P63–P81); setHood(0) al cambiar de plano
 ```
 
 - **Caras:** `happy`, `sad`, `scared`, `determined`, `wow`, `embarrassed`. Parpadea solo (nunca en t = 0, que es la miniatura).

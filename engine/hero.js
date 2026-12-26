@@ -6,6 +6,7 @@
 //   const milo = makeMilo({ style: S }); scene.add(milo);          // mide ~1,35 m, origen en los pies, mira hacia +z
 //   milo.milo.update(t, { face: 'determined', walk: 0..1, talk: 0..1, look: [x, y] });   // cada fotograma, puro en t
 //   milo.milo.hood.add(bug);                                          // Bug va en la capucha (bug.scale.setScalar(0.08))
+//   milo.milo.setHood(0..1);                                          // capucha subida (1) o bajada (0); estreno: glow-mood P63–P81
 //
 // Diseño (no lo cambies sin pedirlo: es la cara del canal, ver .claude/skills/mascota/SKILL.md):
 //   - cabeza grande (~1/4 de la altura), pelo castaño despeinado con un remolino de punta en la coronilla;
@@ -105,7 +106,7 @@ export function makeMilo({ style: S } = {}) {
   for (const s of [-1, 1]) { const ear = M(new THREE.SphereGeometry(0.035, 12, 10), C.skin, { w: 0.004 }); ear.scale.set(0.5, 1, 0.8); ear.position.set(s * R * 0.98, -0.01, -0.01); head.add(ear); }
   // pelo castaño despeinado: casquete echado hacia atrás, mechones en el flequillo y un remolino de punta
   const cap = M(new THREE.SphereGeometry(R * 1.07, 32, 16, 0, Math.PI * 2, 0, 1.3), C.hair); cap.rotation.x = -0.42; cap.position.set(0, 0.012, -0.012); head.add(cap);
-  [[-0.09, 0.1, 0.1, 0.045], [-0.035, 0.125, 0.11, 0.05], [0.025, 0.125, 0.11, 0.048], [0.085, 0.105, 0.1, 0.044], [0.13, 0.05, 0.05, 0.04], [-0.135, 0.05, 0.05, 0.04]]
+  [[-0.09, 0.1, 0.1, 0.045], [-0.035, 0.125, 0.11, 0.05], [0.025, 0.125, 0.11, 0.048], [0.085, 0.105, 0.1, 0.044], [0.14, 0.088, 0.0, 0.04], [-0.145, 0.088, 0.0, 0.04]]
     .forEach(([x, y, z, r], i) => { const m = M(new THREE.SphereGeometry(r, 14, 10), C.hair, { w: 0.004 }); m.scale.set(1.1, 0.7, 1); m.position.set(x, y, z); m.rotation.z = (i % 2 ? 1 : -1) * 0.4; head.add(m); });
   const tuft = M(new THREE.ConeGeometry(0.03, 0.1, 10), C.hair, { w: 0.004 }); tuft.position.set(0.02, R * 1.08, -0.03); tuft.rotation.set(-0.5, 0, -0.35); head.add(tuft);
 
@@ -135,12 +136,41 @@ export function makeMilo({ style: S } = {}) {
     const sole = M(new THREE.CapsuleGeometry(0.05, 0.1, 4, 12).rotateX(Math.PI / 2).scale(1, 0.22, 1), C.sole, { w: 0.004 }); sole.position.set(0, -0.012, 0.035); ft.add(sole);
     return { hp, kn, ft };
   };
+  // capucha subida (setHood): casco de tela que enmarca la cara, con borde grueso, forro oscuro y caída hasta el cuello.
+  // Va colgada del cuello (gira con la cabeza). Al subirla desaparece la bolsa de la espalda y el remolino.
+  const TAU = Math.PI * 2;
+  const hoodUp = new THREE.Group(); hoodUp.visible = false; neck.add(hoodUp);
+  const HC = new THREE.Vector3(0, 0.16 + 0.014, -0.018), HR = R * 1.19;        // centro y radio del casco (espacio del cuello)
+  const OPEN = new THREE.Vector3(0, -0.16, 1).normalize(), OPEN_COS = Math.cos(1.0);   // abertura de la cara (~57°)
+  const shellGeo = r => { const g = new THREE.SphereGeometry(r, 56, 36, 0, TAU, 0, 2.35).toNonIndexed(), p = g.attributes.position, keep = [];
+    const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+    for (let i = 0; i < p.count; i += 3) { a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1); c.fromBufferAttribute(p, i + 2);
+      if (a.add(b).add(c).normalize().dot(OPEN) < OPEN_COS) keep.push(i, i + 1, i + 2); }
+    const out = new THREE.BufferGeometry();
+    for (const k of ['position', 'normal', 'uv']) { const src = g.attributes[k], n = src.itemSize, arr = new Float32Array(keep.length * n);
+      keep.forEach((v, j) => { for (let q = 0; q < n; q++) arr[j * n + q] = src.array[v * n + q]; }); out.setAttribute(k, new THREE.BufferAttribute(arr, n)); }
+    return out; };
+  const hoodPivot = new THREE.Group(); hoodPivot.position.set(0, 0.02, -0.12); hoodUp.add(hoodPivot);     // bisagra en la nuca: la capucha sube desde la espalda
+  const hoodBody = new THREE.Group(); hoodBody.position.copy(HC).sub(hoodPivot.position); hoodBody.scale.set(1, 1.06, 1.08); hoodPivot.add(hoodBody);
+  hoodBody.add(M(shellGeo(HR), C.hoodie, { w: 0 }));
+  hoodBody.add(M(shellGeo(HR * 0.94), C.hoodieDark, { w: 0, side: THREE.BackSide }));       // forro: por dentro se ve más oscuro
+  { const rr = HR * Math.sqrt(1 - OPEN_COS * OPEN_COS) * 0.985, rim2 = M(new THREE.TorusGeometry(rr, 0.026, 12, 48), C.hoodie, { w: 0 });
+    rim2.position.copy(OPEN).multiplyScalar(HR * OPEN_COS * 0.985); rim2.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), OPEN); hoodBody.add(rim2); }
+  { const sg = new THREE.TorusGeometry(HR * 1.006, 0.006, 6, 48, 2.9); sg.rotateZ(-0.7); sg.rotateY(Math.PI / 2);                                  // costura central, de la nuca a la frente
+    hoodBody.add(M(sg, C.hoodieDark, { w: 0 })); }
+  const drape = M(new THREE.CylinderGeometry(0.115, 0.15, 0.12, 28, 1, true), C.hoodie, { w: 0, side: THREE.DoubleSide }); drape.position.set(0, 0, -0.02); hoodUp.add(drape);   // caída sobre el cuello
   const arms = { l: arm(1), r: arm(-1) }, legs = { l: leg(1), r: leg(-1) };
   root.traverse(m => { if (m.isMesh && m !== face) m.castShadow = true; });
 
-  const TAU = Math.PI * 2;
   root.milo = {
-    head, neck, torso, hips, hood, arms, legs, hands: { l: arms.l.hand, r: arms.r.hand },
+    head, neck, torso, hips, hood, arms, legs, hands: { l: arms.l.hand, r: arms.r.hand }, hoodUp,
+    // capucha: 0 = bajada (por defecto), 1 = subida enmarcando la cara; entre medias sube desde la espalda. Pura: llámala en
+    // cada fotograma del plano que la use (y setHood(0) al cambiar de plano). Bug sigue en el hombro (milo.milo.hood).
+    setHood(k = 0) {
+      k = clamp(k); const e = 1 - (1 - k) * (1 - k) * (1 - k);
+      hoodUp.visible = k > 0.02; pouch.visible = k < 0.25; tuft.visible = k < 0.6; drape.visible = k > 0.5;
+      hoodPivot.rotation.x = -2.1 * (1 - e); hoodPivot.scale.setScalar(lerp(0.8, 1, e));
+    },
     // estado completo de Milo en el instante t (puro: depende solo de t y de las opciones). Todas las cantidades van de 0 a 1.
     // walk/run: andar o correr en el sitio (la escena mueve milo.position); climb: trepar; point: señala con la mano derecha;
     // wave: saluda con la derecha; armsUp: brazos arriba; crouch: agacharse; talk: la boca habla; look: [x, y] cabeza y ojos.
@@ -172,5 +202,7 @@ export function makeMilo({ style: S } = {}) {
     },
   };
   root.milo.update(0);
+  // tags for the contact checker (.claude/skills/short-film-director/contacts.mjs)
+  root.userData.entity = 'milo'; head.userData.part = 'head';
   return root;
 }

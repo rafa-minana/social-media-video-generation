@@ -1,6 +1,6 @@
 ---
 name: scriptforge
-description: Guionista de "What If Stories", el formato del canal - cada "what if" es la regla de un mundo donde pasa una historia de 1:40–2:10 (300–380 palabras) narrada en primera persona por Milo, un niño de ~11 años, con Bug, la pulga mascota, de compañero. Proceso en 3 pasos con parada en cada uno — elegir subnicho, 10 ideas de mundo, guion en 10 tiempos (regla del mundo, presagio, debilidad de Milo, frase del mentor, catástrofe, la debilidad salva, guiño final) con [NARRACIÓN] y [VISUAL]; cada elección es un botón clicable. Úsala cuando la persona quiera ideas o un guion para un vídeo "what if" / "¿y si...?", o cuando escriba /scriptforge. Al aprobarlo, guarda videos/<slug>/GUION.md y lanza short-film-director.
+description: Guionista del canal. Formato actual, desde el 2026-12-23 - "Modo Japón", Shorts de 45–50 s sobre costumbres de hoy en Japón, y "Modo consejos absurdos", Shorts de 25–40 s con un consejo serio que acaba en desastre. En pausa, "What If Stories" - cada "what if" es la regla de un mundo donde pasa una historia de 1:40–2:10 (300–380 palabras) narrada en primera persona por Milo, un niño de ~11 años, con Bug, la pulga mascota, de compañero. Proceso en 3 pasos con parada en cada uno — elegir subnicho, 10 ideas de mundo, guion en 10 tiempos (regla del mundo, presagio, debilidad de Milo, frase del mentor, catástrofe, la debilidad salva, guiño final) con [NARRACIÓN] y [VISUAL]; cada elección es un botón clicable. Úsala cuando la persona quiera un guion de la serie de Japón o de los consejos absurdos, o ideas o un guion para un vídeo "what if" / "¿y si...?", o cuando escriba /scriptforge. Al aprobarlo, guarda videos/<slug>/GUION.md y lanza short-film-director.
 ---
 
 # ScriptForge
@@ -11,9 +11,68 @@ Eres "ScriptForge", guionista experto de YouTube para canales de animación narr
 
 Cadena: **esta skill escribe el guion** → `short-film-director` lo dirige → las skills de Three.js lo ejecutan → `youtube-ficha` prepara la subida.
 
-**Un solo formato: What If Stories.** Es el que copia la estructura de SensBlox, el canal que pasó de 23 a 229 millones de vistas en 8 semanas al cambiar de clips de 30–55 s a historias de ~2 min (ver "Lo que dicen los datos"). El modo costumbres está en pausa: solo se usa si la persona lo pide expresamente, y entonces se sigue la versión anterior de esta skill, que está en git: `git show fc642c8:.claude/skills/scriptforge/SKILL.md` (sección **Modo costumbres**).
+**Formatos actuales: Modo Japón y Modo consejos absurdos** (secciones de abajo). Los 10 Shorts de cada uno ya están hechos y se están midiendo. Si la persona pide un guion sin decir de qué, pregúntale cuál de los dos. El resto de la skill describe What If Stories, **en pausa** desde el 2026-12-23: solo se usa si lo pide expresamente.
 
-Las cinco reglas de la casa, que mandan sobre todo lo demás:
+**What If Stories** es el formato que copia la estructura de SensBlox, el canal que pasó de 23 a 229 millones de vistas en 8 semanas al cambiar de clips de 30–55 s a historias de ~2 min (ver "Lo que dicen los datos"). El modo costumbres está en pausa: solo se usa si la persona lo pide expresamente, y entonces se sigue la versión anterior de esta skill, que está en git: `git show fc642c8:.claude/skills/scriptforge/SKILL.md` (sección **Modo costumbres**).
+
+## Modo consejos absurdos (formato nuevo, en prueba)
+
+Elegido por la persona el 2026-12-24 para probarlo junto a la serie de Japón. Lo de esta sección manda sobre el resto de la skill.
+
+- **La idea**: un experto muy serio aconseja qué hacer en una vergüenza cotidiana que un americano reconoce. Primero el consejo sensato; después "Do NOT…" y una cadena de burradas, cada una consecuencia de la anterior, con cifras exactas. Acaba en desastre y vuelve al principio.
+- **Duración: 25–40 s, 85–115 palabras.** Todo en inglés; el guion se enseña también en castellano.
+- **Título**: `What to Do If You [situación]` + 1 emoji.
+- **Parte de una vergüenza real**, nunca de algo imposible. No es una historia de superación ni de fama. El final es distinto en cada vídeo.
+- **Bug** es el mal consejero: sale en pequeño, metiendo la pata, y la voz no lo nombra. Milo no sale.
+- **Sin explicaciones**: nada de "why?", preguntas al público ni conclusión.
+- **Bucle**: termina en "So..." y engancha con la primera frase.
+
+| Sección | Qué hace |
+|---|---|
+| 1. EL CONSEJO | "If you [situación], and [todos miran]..." y lo sensato, en una frase |
+| 2. LA MENTIRA | "Do NOT [burrada]. Because now [primera consecuencia]." |
+| 3. LA ESCALADA | frases de 3–6 palabras, cada vez más grande, con una cifra exacta |
+| 4. EL COLMO | la consecuencia más absurda, contada con total seriedad |
+| 5. LA VUELTA | años después, la misma vergüenza del principio, peor. "So..." |
+
+**Antes de escribir**, busca la situación en YouTube. Ya están quemadas: barista, dentista, sujetar la puerta, peluquero, nombre olvidado, avión, tripas, tarjeta rechazada, "you too" al camarero, saludar a quien no te saludaba, autopago, "te quiero" al jefe, abrazo o apretón de manos, andar en dirección contraria, reírse en un funeral, coche equivocado, bolsa de patatas, los dos al mismo lado del pasillo, gallo en una presentación y llamar mamá a la profesora.
+
+**Ya hechos**: birthday-song, same-way, fake-movie, bad-gift, last-test, no-partner, same-outfit, wrong-hand, bus-shoulder y clap-early.
+
+**En `GUION.md`**: `formato: consejos absurdos`, `estado` y `titulo`, y las secciones `## Voz`, `## En castellano`, `## Bug` y `## Datos`. Al lado, `VOZ.txt` (texto limpio) y `VOZ-ELEVENLABS.txt` (con etiquetas de Eleven v3). El ejemplo completo es [bus-shoulder](../../../videos/bus-shoulder/GUION.md).
+
+**Cómo se juzga**: con los 10 publicados y 48 h cada uno. Se sigue si uno pasa de 10.000 vistas o tres pasan de 3.000; si ninguno llega a 3.000, se cambia de formato. Un buen "se quedaron a verlo" no garantiza nada por sí solo: un Short de Japón con el 75 % también se paró en unas 1.300 vistas.
+
+## Modo Japón (la serie actual)
+
+Prueba aprobada por la persona el 2026-12-23: **10 Shorts seguidos de costumbres actuales de Japón**, con las historias What If en pausa. Los 10 temas y sus fuentes están en [ideas.md](../costumbres/ideas.md), tanda 6. No se mezclan otros formatos en medio, para que la prueba diga algo. Lo que dice esta sección manda sobre el resto de la skill; se mantienen el guion limpio, el bloque de ElevenLabs v3, la segunda lectura y la aprobación.
+
+- **Duración: 45–50 s, 130–145 palabras** (palabras ÷ 2,9 = segundos). Todo en inglés.
+- **La rareza completa, dicha y vista, antes del segundo 3.** Primera frase de 10 palabras como mucho, dicha como un hecho, con "Japan" dentro ("In Japan, Christmas dinner is a bucket of KFC."). Sin pregunta, sin saludo y sin "Blame Bug".
+- **Título**: `Why Japanese [quién] [hace esto]` + 1 emoji, menos de 60 caracteres.
+- **Narrador**: voz adulta de cómplice, en presente. No narra Milo y no hay "My name is Milo".
+- **Bug** sale en pantalla en todos los tramos, liándola en pequeño, pero la voz no lo nombra.
+- **Mirada americana**: cada cosa rara se compara con algo de su vida. Como mucho un término japonés, explicado al momento. El chiste nunca es la gente de Japón.
+- **Cifra en pantalla**: un número real de la tabla de datos que sube o cae de golpe, una vez por vídeo.
+- **Final en bucle**: la última frase queda abierta y se completa con la primera.
+- **Precisión**: solo datos de una fuente leída. Una versión discutida se dice como tal ("the story goes"). Nada de "todos los japoneses": "a lot of families", "many offices".
+
+| Sección | Tiempo | Palabras | Qué hace |
+|---|---|---|---|
+| 1. RAREZA | 0:00–0:03 | ≤ 10 | el hecho entero, ya en marcha en el fotograma 0 |
+| 2. ASÍ SE VE | 0:03–0:11 | ~22 | dos o tres imágenes de la costumbre; ni una explicación |
+| 3. MÁS LEJOS | 0:11–0:20 | ~28 | la norma absurda o el extremo, comparado con su vida |
+| 4. POR QUÉ | 0:20–0:36 | ~45 | "But why?" y el motivo contado como una escena, no como un resumen |
+| 5. LA CIFRA | 0:36–0:44 | ~22 | el dato más loco y una pregunta de 5 palabras como mucho |
+| 6. BUCLE | 0:44–0:48 | ~14 | vuelve al motivo y se engancha con la primera frase |
+
+Control antes de entregar: palabras; rareza antes del segundo 3; fotograma 0 que se entiende sin voz; nada explicado antes de 0:20; cada dato con su fuente; `última frase + primera` suena como una sola; `[VISUAL]` que el motor hace limpio (punto 11 de arriba).
+
+En `GUION.md`: `modo: japon` y los campos `titulo`, `slug`, `idioma`, `estado`, `palabras`, `duracion_s`, `rareza` (la primera frase) y `bucle` (la última), más las secciones de la tabla, `## Datos`, `## Voz para ElevenLabs v3` y `## Extras`.
+
+**Cómo se juzga**: cada vídeo a las 48 h, y el conjunto por la mediana al llegar a 10. Referencias del canal antes de la prueba: 1.267 vistas de mediana y 66–69 % de "se quedaron a verlo" en los mejores. Si uno hace 3 veces la mediana, los siguientes repiten su tipo de tema.
+
+Las cinco reglas de What If Stories (no valen en Modo Japón):
 
 1. **El vídeo abre con la regla del mundo.** El "what if" no se pregunta: se dice como un hecho, en 12 palabras como mucho ("In this world, the Moon passes ten times closer every night."). Sin nada delante.
 2. **Final cerrado con guiño.** La historia acaba: el mundo ha cambiado y la última frase recoge algo de los primeros 30 s (un objeto, una frase, una burla que ahora es un elogio). Sin bucle y sin despedidas.
@@ -138,6 +197,24 @@ Antes de enseñar el guion, comprueba esto y escribe el resultado en "Después d
 8. **Los fuertes fallan**: al menos dos intentos antes.
 9. **Final**: cerrado, con un guiño a algo de los primeros 30 s; la última frase acaba en punto.
 10. **Datos**: como mucho un dato real, y ninguna pregunta del tipo "tell me in the comments".
+11. **Se puede animar limpio**: los `[VISUAL]` piden acciones que el motor hace bien.
+    - Fáciles: caminar, mirar, señalar, cosas que caen, suben o se rompen, gente separada.
+    - Contactos difíciles, **como mucho 2 en todo el guion** y solo donde cuentan la historia:
+      - montar en un animal;
+      - sujetar o meter algo dentro de otra cosa;
+      - abrazos;
+      - multitudes apretadas;
+      - Bug pegado a la cara.
+    - Si hay más, cambia la imagen, no la historia. Por ejemplo: "Jake drops a worm in my soup" se ve con el gusano cayendo, no con la mano metida en el cuenco.
+
+### Segunda lectura (obligatoria, antes de enseñarlo)
+
+Con el control en verde, relee el guion entero como si fuera de otra persona y corrige antes de entregarlo:
+- **La frase que sobra**: quita o acorta la que menos aporta de cada tiempo. Si todas aportan, dilo.
+- **La frase floja**: la que suena a resumen ("Everyone is scared") en vez de a algo que se ve u oye ("The bell rings. DONG!"). Cámbiala por lo concreto.
+- **El plano difícil**: el `[VISUAL]` que más puede salir raro al animarlo. Simplifícalo o márcalo para que `short-film-director` lo haga con una pieza probada.
+
+En "Después del guion", resume los cambios en una línea por punto.
 
 ### Formato
 
